@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ata Anıl Can | Adli Bilişim Mühendisliği & Siber Güvenlik</title>
+    <title>Ata Anıl Can | DFIR & Siber Güvenlik</title>
     <meta name="description" content="Ata Anıl Can — Fırat Üniversitesi Adli Bilişim Mühendisliği 3. sınıf öğrencisi. Dijital delil inceleme (DFIR), ağ adli bilişimi, siber güvenlik ve Python otomasyon portföyü.">
     <meta name="keywords" content="Ata Anıl Can, Adli Bilişim Mühendisliği, Digital Forensics, DFIR, Siber Güvenlik, Ağ Analizi, PCAP, Python, Fırat Üniversitesi">
     <meta name="author" content="Ata Anıl Can">
@@ -11,11 +11,11 @@
 
     <!-- Open Graph / Sosyal Medya Link Önizleme -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Ata Anıl Can | Adli Bilişim Mühendisliği & Siber Güvenlik">
+    <meta property="og:title" content="Ata Anıl Can | DFIR & Siber Güvenlik">
     <meta property="og:description" content="Dijital Adli Bilişim (DFIR), Ağ Trafiği Analizi, Siber Güvenlik ve Python Otomasyon Projeleri — İnteraktif Terminal & CV Portföyü.">
     <meta property="og:url" content="https://ataanilcan.github.io/portfolio/">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Ata Anıl Can | Adli Bilişim Mühendisliği & Siber Güvenlik">
+    <meta name="twitter:title" content="Ata Anıl Can | DFIR & Siber Güvenlik">
     <meta name="twitter:description" content="Dijital Adli Bilişim (DFIR), Ağ Analizi ve Siber Güvenlik Portföyü.">
 
     <!-- Özel Terminal Favicon -->
@@ -105,39 +105,6 @@
         .view-transition {
             transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
         }
-
-        /* PDF / Yazdırma Düzeni (@media print) */
-        @media print {
-            body {
-                background: #ffffff !important;
-                background-image: none !important;
-                color: #0f172a !important;
-            }
-            header, footer, #terminal-view, #toast-notification, .no-print {
-                display: none !important;
-            }
-            #classic-view {
-                display: block !important;
-                max-width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            #classic-view section, #classic-view article, #classic-view div {
-                background: #ffffff !important;
-                color: #0f172a !important;
-                border-color: #cbd5e1 !important;
-                box-shadow: none !important;
-            }
-            #classic-view h1, #classic-view h2, #classic-view h3 {
-                color: #0f172a !important;
-            }
-            #classic-view p, #classic-view span, #classic-view a {
-                color: #334155 !important;
-            }
-            article, section {
-                break-inside: avoid;
-            }
-        }
     </style>
 </head>
 <body class="bg-cyber-bg cyber-grid-bg text-slate-200 font-sans antialiased selection:bg-cyber-green/30 selection:text-cyber-green min-h-screen flex flex-col">
@@ -145,7 +112,7 @@
     <!-- Arama Motorları İçin Statik Özet -->
     <noscript>
         <div style="padding: 24px; max-width: 800px; margin: 0 auto; font-family: sans-serif;">
-            <h1>Ata Anıl Can — Adli Bilişim Mühendisliği & Siber Güvenlik</h1>
+            <h1>Ata Anıl Can — DFIR & Siber Güvenlik</h1>
             <p>Fırat Üniversitesi Adli Bilişim Mühendisliği 3. sınıf öğrencisi. Dijital delil inceleme (DFIR), ağ adli bilişimi, siber güvenlik ve Python otomasyon projeleri.</p>
             <p>İletişim: ataanilcan06@gmail.com | GitHub: github.com/ataanilcan | LinkedIn: linkedin.com/in/ata-anıl-can-9ab67828b</p>
         </div>
@@ -309,19 +276,19 @@
             'egitim', 'education', 'projeler', 'projects',
             'sertifikalar', 'certs', 'certifications',
             'yetenekler', 'skills', 'iletisim', 'contact', 'linkedin',
-            'gui', 'klasik', 'cv', 'pdf', 'clear', 'temizle',
+            'gui', 'klasik', 'clear', 'temizle',
             'ls', 'cat', 'pwd', 'uname', 'sha256sum', 'history', 'date', 'sudo'
         ];
 
         // Çift Dilli İçerik Sözlüğü (TR / EN)
         const contentData = {
             tr: {
-                pageTitle: "Ata Anıl Can | Adli Bilişim Mühendisliği & Siber Güvenlik",
+                pageTitle: "Ata Anıl Can | DFIR & Siber Güvenlik",
                 classicBtnLabel: "Klasik CV",
                 inputPlaceholder: "komut yazın (ör: help, projeler, whoami)...",
                 mobileRunBtn: "Çalıştır",
                 quickLabel: "Komutlar:",
-                quickCmds: ['whoami', 'egitim', 'projeler', 'sertifikalar', 'yetenekler', 'iletisim', 'cv', 'gui', 'clear'],
+                quickCmds: ['whoami', 'egitim', 'projeler', 'sertifikalar', 'yetenekler', 'iletisim', 'gui', 'clear'],
                 footerHint: `
                     <span>İpucu: Otomatik tamamlama için <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">Tab</kbd>, geçmiş için <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">↑</kbd> <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">↓</kbd> kullanabilirsiniz.</span>
                     <button onclick="switchMode('classic')" class="text-cyber-cyan hover:underline">Klasik CV görünümüne geç →</button>
@@ -344,7 +311,6 @@
                     focusLabel: "Odak",
                     focusValue: "DFIR & Ağ Analizi",
                     locLabel: "Konum",
-                    ctaPrintPdf: "PDF İndir / Yazdır",
                     ctaTerminal: "Terminale Dön",
                     copyBtn: "Kopyala"
                 },
@@ -442,7 +408,6 @@
                             <div><button onclick="executeQuickCommand('sertifikalar')" class="text-cyber-green font-semibold w-28 text-left hover:underline">sertifikalar</button> <span class="text-slate-400">Siber güvenlik sertifika ve eğitimleri</span></div>
                             <div><button onclick="executeQuickCommand('yetenekler')" class="text-cyber-green font-semibold w-28 text-left hover:underline">yetenekler</button> <span class="text-slate-400">Teknik araçlar ve uzmanlık matrisi</span></div>
                             <div><button onclick="executeQuickCommand('iletisim')" class="text-cyber-green font-semibold w-28 text-left hover:underline">iletisim</button> <span class="text-slate-400">E-posta, GitHub ve LinkedIn bağlantıları</span></div>
-                            <div><button onclick="executeQuickCommand('cv')" class="text-cyber-cyan font-semibold w-28 text-left hover:underline">cv / pdf</button> <span class="text-slate-400">CV'yi PDF olarak indir / yazdır</span></div>
                             <div><button onclick="executeQuickCommand('gui')" class="text-cyber-cyan font-semibold w-28 text-left hover:underline">gui / klasik</button> <span class="text-slate-400">Klasik CV görünümüne geçiş yapar</span></div>
                             <div><button onclick="executeQuickCommand('ls -la')" class="text-slate-300 font-semibold w-28 text-left hover:underline">ls -la / cat</button> <span class="text-slate-400">Dizin dosyalarını listeler ve okur</span></div>
                             <div><button onclick="executeQuickCommand('clear')" class="text-rose-400 font-semibold w-28 text-left hover:underline">clear</button> <span class="text-slate-400">Terminal ekranını temizler</span></div>
@@ -450,16 +415,15 @@
                     </div>
                 `,
                 guiSwitching: "Klasik CV arayüzü başlatılıyor...",
-                pdfPreparing: "Klasik CV PDF çıktısı hazırlanıyor...",
                 cmdNotFound: (cmd) => `zsh: komut bulunamadı: ${cmd}. Mevcut komutlar için <span class="text-cyber-green">'help'</span> yazın.`
             },
             en: {
-                pageTitle: "Ata Anıl Can | Digital Forensics Engineering & Cybersecurity",
+                pageTitle: "Ata Anıl Can | DFIR & Cybersecurity",
                 classicBtnLabel: "Classic CV",
                 inputPlaceholder: "type a command (e.g., help, projects, whoami)...",
                 mobileRunBtn: "Run",
                 quickLabel: "Commands:",
-                quickCmds: ['whoami', 'education', 'projects', 'certs', 'skills', 'contact', 'cv', 'gui', 'clear'],
+                quickCmds: ['whoami', 'education', 'projects', 'certs', 'skills', 'contact', 'gui', 'clear'],
                 footerHint: `
                     <span>Tip: Use <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">Tab</kbd> for autocomplete, <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">↑</kbd> <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">↓</kbd> for history.</span>
                     <button onclick="switchMode('classic')" class="text-cyber-cyan hover:underline">Switch to Classic CV view →</button>
@@ -482,7 +446,6 @@
                     focusLabel: "Focus",
                     focusValue: "DFIR & Network Analysis",
                     locLabel: "Location",
-                    ctaPrintPdf: "Download / Print PDF",
                     ctaTerminal: "Back to Terminal",
                     copyBtn: "Copy"
                 },
@@ -580,7 +543,6 @@
                             <div><button onclick="executeQuickCommand('certs')" class="text-cyber-green font-semibold w-28 text-left hover:underline">certs</button> <span class="text-slate-400">Cybersecurity certifications & training</span></div>
                             <div><button onclick="executeQuickCommand('skills')" class="text-cyber-green font-semibold w-28 text-left hover:underline">skills</button> <span class="text-slate-400">Technical tools & expertise matrix</span></div>
                             <div><button onclick="executeQuickCommand('contact')" class="text-cyber-green font-semibold w-28 text-left hover:underline">contact</button> <span class="text-slate-400">Email, GitHub & LinkedIn links</span></div>
-                            <div><button onclick="executeQuickCommand('cv')" class="text-cyber-cyan font-semibold w-28 text-left hover:underline">cv / pdf</button> <span class="text-slate-400">Download / print CV as PDF</span></div>
                             <div><button onclick="executeQuickCommand('gui')" class="text-cyber-cyan font-semibold w-28 text-left hover:underline">gui</button> <span class="text-slate-400">Switch to Classic CV GUI view</span></div>
                             <div><button onclick="executeQuickCommand('ls -la')" class="text-slate-300 font-semibold w-28 text-left hover:underline">ls -la / cat</button> <span class="text-slate-400">List & read directory files</span></div>
                             <div><button onclick="executeQuickCommand('clear')" class="text-rose-400 font-semibold w-28 text-left hover:underline">clear</button> <span class="text-slate-400">Clear terminal screen</span></div>
@@ -588,7 +550,6 @@
                     </div>
                 `,
                 guiSwitching: "Launching Classic CV GUI interface...",
-                pdfPreparing: "Preparing Classic CV PDF export...",
                 cmdNotFound: (cmd) => `zsh: command not found: ${cmd}. Type <span class="text-cyber-green">'help'</span> for available commands.`
             }
         };
@@ -632,16 +593,6 @@
             }, 2600);
         }
 
-        // PDF / Yazdırma Tetikleyici
-        function exportCVAsPDF() {
-            if (currentMode !== 'classic') {
-                switchMode('classic');
-            }
-            setTimeout(() => {
-                window.print();
-            }, 250);
-        }
-
         // Dil Değiştirme Fonksiyonu (TR | EN)
         function setLanguage(lang) {
             currentLang = lang;
@@ -678,7 +629,7 @@
                 if (cmd === 'clear') {
                     return `<button onclick="executeQuickCommand('${cmd}')" class="shrink-0 px-2.5 py-1 rounded-md bg-rose-950/40 hover:bg-rose-900/50 text-rose-300 border border-rose-800/40 font-mono text-xs transition-all">${cmd}</button>`;
                 }
-                if (cmd === 'gui' || cmd === 'cv') {
+                if (cmd === 'gui') {
                     return `<button onclick="executeQuickCommand('${cmd}')" class="shrink-0 px-2.5 py-1 rounded-md bg-cyber-cyan/10 hover:bg-cyber-cyan/20 text-cyber-cyan border border-cyber-cyan/30 font-mono text-xs transition-all">${cmd}</button>`;
                 }
                 return `<button onclick="executeQuickCommand('${cmd}')" class="shrink-0 px-2.5 py-1 rounded-md bg-cyber-card hover:bg-cyber-green/20 text-slate-300 hover:text-cyber-green border border-cyber-border hover:border-cyber-green/40 font-mono text-xs transition-all">${cmd}</button>`;
@@ -798,8 +749,8 @@
             classicView.innerHTML = `
                 <!-- Hero Bölümü -->
                 <section class="bg-cyber-surface/95 border border-cyber-border rounded-2xl p-6 sm:p-10 relative overflow-hidden shadow-xl">
-                    <div class="absolute top-0 right-0 w-72 h-72 bg-cyber-green/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none no-print"></div>
-                    <div class="absolute bottom-0 left-0 w-72 h-72 bg-cyber-cyan/5 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none no-print"></div>
+                    <div class="absolute top-0 right-0 w-72 h-72 bg-cyber-green/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-0 w-72 h-72 bg-cyber-cyan/5 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none"></div>
                     
                     <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
                         <div class="space-y-4 max-w-2xl">
@@ -814,13 +765,13 @@
                                 ${t.profile.bio}
                             </p>
                             
-                            <!-- Doğrudan E-posta, GitHub, LinkedIn ve PDF CV Bağlantıları -->
+                            <!-- Doğrudan E-posta, GitHub ve LinkedIn Bağlantıları -->
                             <div class="flex flex-wrap items-center gap-3 pt-2">
                                 <a href="mailto:ataanilcan06@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyber-green text-slate-950 font-semibold text-sm hover:bg-emerald-400 transition-colors">
                                     <i class="fa-solid fa-envelope"></i>
                                     <span>ataanilcan06@gmail.com</span>
                                 </a>
-                                <button onclick="copyToClipboard('ataanilcan06@gmail.com')" class="no-print inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-cyber-card hover:bg-cyber-green/15 text-slate-200 hover:text-cyber-green border border-cyber-border hover:border-cyber-green/40 font-mono text-xs sm:text-sm transition-all" title="${t.profile.copyBtn}">
+                                <button onclick="copyToClipboard('ataanilcan06@gmail.com')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-cyber-card hover:bg-cyber-green/15 text-slate-200 hover:text-cyber-green border border-cyber-border hover:border-cyber-green/40 font-mono text-xs sm:text-sm transition-all" title="${t.profile.copyBtn}">
                                     <i class="fa-regular fa-copy"></i>
                                     <span>${t.profile.copyBtn}</span>
                                 </button>
@@ -832,10 +783,6 @@
                                     <i class="fa-brands fa-linkedin text-base text-sky-400"></i>
                                     <span>LinkedIn</span>
                                 </a>
-                                <button onclick="exportCVAsPDF()" class="no-print inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyber-cyan/15 hover:bg-cyber-cyan/25 text-cyber-cyan border border-cyber-cyan/40 font-mono text-xs sm:text-sm transition-all">
-                                    <i class="fa-solid fa-file-pdf"></i>
-                                    <span>${t.profile.ctaPrintPdf}</span>
-                                </button>
                             </div>
                         </div>
 
@@ -844,7 +791,7 @@
                             <div class="flex items-center justify-between border-b border-cyber-border pb-2.5">
                                 <span class="text-slate-400">${t.profile.statusLabel}</span>
                                 <span class="text-cyber-green flex items-center gap-1.5">
-                                    <span class="w-2 h-2 rounded-full bg-cyber-green no-print"></span> ${t.profile.statusValue}
+                                    <span class="w-2 h-2 rounded-full bg-cyber-green"></span> ${t.profile.statusValue}
                                 </span>
                             </div>
                             <div class="flex items-center justify-between border-b border-cyber-border pb-2.5">
@@ -916,7 +863,7 @@
                 </section>
 
                 <!-- İletişim Kartı -->
-                <section id="iletisim-kart" class="no-print bg-cyber-surface/95 border border-cyber-border rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-lg">
+                <section id="iletisim-kart" class="bg-cyber-surface/95 border border-cyber-border rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-lg">
                     <div class="space-y-1 max-w-xl">
                         <h2 class="text-xl font-bold text-white">${t.contact.sectionTitle}</h2>
                         <p class="text-slate-400 text-sm">${t.contact.subtitle}</p>
@@ -1102,7 +1049,7 @@ drwxr-xr-x 3 ata forensics 4096 Dec 16 2026 <button onclick="executeQuickCommand
                     return `<p class="text-rose-400">cat: ${escapeHTML(arg)}: No such file or directory</p>`;
 
                 case 'sha256sum':
-                    return `<p class="text-xs text-slate-300 break-all"><span class="text-cyber-green">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span>  Ata_Anil_Can_CV_2026.pdf [VERIFIED]</p>`;
+                    return `<p class="text-xs text-slate-300 break-all"><span class="text-cyber-green">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span>  Ata_Anil_Can_Portfolio_2026 [VERIFIED]</p>`;
 
                 case 'history':
                     return `<div class="text-xs text-slate-400 space-y-0.5">${commandHistory.map((item, idx) => `<div><span class="text-slate-600 mr-2">${idx + 1}</span>${escapeHTML(item)}</div>`).join('')}</div>`;
@@ -1155,12 +1102,6 @@ drwxr-xr-x 3 ata forensics 4096 Dec 16 2026 <button onclick="executeQuickCommand
             if (lower === 'gui' || lower === 'klasik') {
                 appendCommandBlock(trimmed, `<p class="text-cyber-cyan">${contentData[currentLang].guiSwitching}</p>`);
                 setTimeout(() => switchMode('classic'), 350);
-                return;
-            }
-
-            if (lower === 'cv' || lower === 'pdf') {
-                appendCommandBlock(trimmed, `<p class="text-cyber-cyan">${contentData[currentLang].pdfPreparing}</p>`);
-                setTimeout(() => exportCVAsPDF(), 350);
                 return;
             }
 
