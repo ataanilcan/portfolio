@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ata Anıl Can | Adli Bilişim Mühendisliği & Siber Güvenlik</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: JetBrains Mono, Fira Code & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#0a0e17',
+                            surface: '#111827',
+                            card: '#161f32',
+                            border: '#1f2937',
+                            green: '#10b981',
+                            cyan: '#38bdf8',
+                            muted: '#94a3b8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0e17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+
+        /* Arka Plan İnce Izgara Dokusu */
+        .cyber-grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Hafif Scanline Efekti */
+        .terminal-scanline {
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0),
+                rgba(255, 255, 255, 0) 50%,
+                rgba(16, 185, 129, 0.025) 50%,
+                rgba(16, 185, 129, 0.025)
+            );
+            background-size: 100% 4px;
+        }
+
+        /* Yatay Kaydırma Çubuğunu Gizle */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Yumuşak Geçişler */
+        .view-transition {
+            transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-cyber-bg cyber-grid-bg text-slate-200 font-sans antialiased selection:bg-cyber-green/30 selection:text-cyber-green min-h-screen flex flex-col">
+
+    <!-- Bildirim (Toast) Kutusu -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-cyber-card border border-cyber-green/50 text-slate-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 font-mono text-xs sm:text-sm">
+            <i class="fa-solid fa-circle-check text-cyber-green"></i>
+            <span id="toast-message">Bilgi panoya kopyalandı.</span>
+        </div>
+    </div>
+
+    <!-- Sabit Üst Kontrol Çubuğu -->
+    <header class="sticky top-0 z-40 bg-cyber-bg/90 backdrop-blur-md border-b border-cyber-border">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Sol Logo -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyber-green animate-pulse shrink-0"></span>
+                <button onclick="switchMode('terminal')" class="font-mono text-xs sm:text-base font-semibold tracking-tight text-slate-100 hover:text-cyber-green transition-colors truncate">
+                    <span class="text-cyber-green">ata</span><span class="text-slate-400">@</span><span class="text-cyber-cyan">forensics</span><span class="text-slate-400">:~$</span>
+                </button>
+            </div>
+
+            <!-- Sağ Kontroller: TR | EN Dil Değiştirici + Görünüm Değiştirme -->
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <!-- Dil Değiştirici (TR | EN) -->
+                <div class="flex items-center bg-cyber-surface p-1 rounded-xl border border-cyber-border font-mono text-xs">
+                    <button id="btn-lang-tr" onclick="setLanguage('tr')" class="px-2 sm:px-2.5 py-1 rounded-lg font-semibold transition-all bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/30">
+                        TR
+                    </button>
+                    <span class="text-slate-600 px-0.5 select-none">|</span>
+                    <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2 sm:px-2.5 py-1 rounded-lg font-semibold transition-all text-slate-400 hover:text-slate-200 border border-transparent">
+                        EN
+                    </button>
+                </div>
+
+                <!-- Görünüm Değiştirme (Terminal / Klasik CV) -->
+                <div class="flex items-center bg-cyber-surface p-1 rounded-xl border border-cyber-border">
+                    <button id="btn-mode-terminal" onclick="switchMode('terminal')" class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-medium transition-all bg-cyber-green/15 text-cyber-green border border-cyber-green/30 shadow-sm">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span>Terminal</span>
+                    </button>
+                    <button id="btn-mode-classic" onclick="switchMode('classic')" class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-slate-200 border border-transparent">
+                        <i class="fa-regular fa-id-card"></i>
+                        <span id="label-mode-classic">Klasik CV</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 1. İNTERAKTİF TERMİNAL MODU (VARSAYILAN)    -->
+    <!-- ========================================== -->
+    <main id="terminal-view" class="flex-1 flex flex-col max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-8 view-transition">
+        
+        <!-- Terminal Penceresi -->
+        <div class="flex-1 flex flex-col bg-cyber-surface/95 border border-cyber-border rounded-2xl shadow-2xl overflow-hidden min-h-[72vh] max-h-[82vh]">
+            
+            <!-- Pencere Üst Çubuğu (Kali Linux / Zsh Style) -->
+            <div class="bg-[#0d131f] px-4 py-3 border-b border-cyber-border flex items-center justify-between select-none">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-rose-500/90 hover:bg-rose-500 transition-colors"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400/90 hover:bg-amber-400 transition-colors"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500/90 hover:bg-emerald-500 transition-colors"></span>
+                </div>
+                <div class="font-mono text-xs text-slate-400 flex items-center gap-2 truncate px-2">
+                    <i class="fa-solid fa-shield-halved text-cyber-cyan text-[11px]"></i>
+                    <span>ata@forensics: ~/portfolio — zsh</span>
+                </div>
+                <div class="text-[11px] font-mono text-slate-500 hidden sm:block">
+                    DFIR-ENV v2026.1
+                </div>
+            </div>
+
+            <!-- Terminal Çıktı Alanı -->
+            <div id="terminal-output" onclick="focusTerminalInput()" class="flex-1 p-4 sm:p-6 overflow-y-auto font-mono text-xs sm:text-sm leading-relaxed space-y-4 terminal-scanline cursor-text">
+                <!-- Başlangıç Karşılama Mesajı JS ile Doldurulur -->
+            </div>
+
+            <!-- Hızlı Komut Çubuğu (Tıklanabilir Kısayollar - Dile Göre Güncellenir) -->
+            <div id="quick-commands-bar" class="bg-[#0e1523] px-3 sm:px-5 py-2.5 border-t border-cyber-border/80 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <!-- JS ile doldurulacak -->
+            </div>
+
+            <!-- Aktif Komut Giriş Satırı -->
+            <div class="bg-[#0a0e17] px-4 sm:px-6 py-3.5 border-t border-cyber-border flex items-center gap-2 font-mono text-xs sm:text-sm">
+                <span class="text-cyber-green font-semibold shrink-0 select-none">ata@forensics:~$</span>
+                <div class="relative flex-1 flex items-center">
+                    <input 
+                        type="text" 
+                        id="terminal-input" 
+                        autocomplete="off" 
+                        autocorrect="off" 
+                        autocapitalize="off" 
+                        spellcheck="false"
+                        placeholder="komut yazın (ör: help, projeler, whoami)..."
+                        class="w-full bg-transparent text-slate-100 placeholder-slate-600 focus:outline-none font-mono"
+                    >
+                </div>
+                <button id="btn-mobile-run" onclick="handleManualSubmit()" class="sm:hidden px-3 py-1 bg-cyber-green/20 text-cyber-green rounded-lg text-xs font-mono border border-cyber-green/30 shrink-0">
+                    Çalıştır
+                </button>
+            </div>
+        </div>
+
+        <!-- Alt Bilgi İpucu -->
+        <div id="terminal-footer-hint" class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500 px-1">
+            <!-- JS ile doldurulacak -->
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 2. KLASİK CV GÖRÜNÜMÜ (GUI VIEW)           -->
+    <!-- ========================================== -->
+    <main id="classic-view" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10 view-transition">
+        <!-- İçerik aktif dile göre JS tarafından dinamik olarak oluşturulur -->
+    </main>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="border-t border-cyber-border/60 py-5 text-center text-xs font-mono text-slate-500 bg-cyber-bg/60">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span id="footer-copyright">© 2026 Ata Anıl Can — Dijital Adli Bilişim & Siber Güvenlik Portföyü</span>
+            <div class="flex items-center gap-4">
+                <a href="mailto:ataanilcan06@gmail.com" class="hover:text-cyber-green transition-colors">ataanilcan06@gmail.com</a>
+                <a href="https://github.com/ataanilcan" target="_blank" rel="noopener noreferrer" class="hover:text-cyber-cyan transition-colors">github.com/ataanilcan</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT: ÇİFT DİLLİ VERİTABANI & TERMİNAL MOTORU       -->
+    <!-- ========================================================= -->
+    <script>
+        // Aktif Durum Yönetimi
+        let currentLang = 'tr'; // 'tr' | 'en'
+        let currentMode = 'terminal'; // 'terminal' | 'classic'
+        let commandHistory = [];
+        let historyIndex = -1;
+
+        // DOM Referansları
+        const terminalView = document.getElementById('terminal-view');
+        const classicView = document.getElementById('classic-view');
+        const btnTerminal = document.getElementById('btn-mode-terminal');
+        const btnClassic = document.getElementById('btn-mode-classic');
+        const labelModeClassic = document.getElementById('label-mode-classic');
+        const btnLangTr = document.getElementById('btn-lang-tr');
+        const btnLangEn = document.getElementById('btn-lang-en');
+        const terminalOutput = document.getElementById('terminal-output');
+        const terminalInput = document.getElementById('terminal-input');
+        const quickCommandsBar = document.getElementById('quick-commands-bar');
+        const terminalFooterHint = document.getElementById('terminal-footer-hint');
+        const btnMobileRun = document.getElementById('btn-mobile-run');
+        const footerCopyright = document.getElementById('footer-copyright');
+
+        // Otomatik Tamamlama Komut Listesi (Hem TR hem EN komutları destekler)
+        const availableCommands = [
+            'help', 'yardim', 'whoami', 'hakkimda', 'about',
+            'egitim', 'education', 'projeler', 'projects',
+            'sertifikalar', 'certs', 'certifications',
+            'yetenekler', 'skills', 'iletisim', 'contact',
+            'gui', 'klasik', 'clear', 'temizle', 'ls', 'pwd', 'uname', 'sudo'
+        ];
+
+        // Çift Dilli İçerik Sözlüğü (TR / EN)
+        const contentData = {
+            tr: {
+                pageTitle: "Ata Anıl Can | Adli Bilişim Mühendisliği & Siber Güvenlik",
+                classicBtnLabel: "Klasik CV",
+                inputPlaceholder: "komut yazın (ör: help, projeler, whoami)...",
+                mobileRunBtn: "Çalıştır",
+                quickLabel: "Komutlar:",
+                quickCmds: ['whoami', 'egitim', 'projeler', 'sertifikalar', 'yetenekler', 'iletisim', 'gui', 'clear'],
+                footerHint: `
+                    <span>İpucu: Otomatik tamamlama için <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">Tab</kbd>, geçmiş için <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">↑</kbd> <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">↓</kbd> kullanabilirsiniz.</span>
+                    <button onclick="switchMode('classic')" class="text-cyber-cyan hover:underline">Klasik CV görünümüne geç →</button>
+                `,
+                footerCopy: "© 2026 Ata Anıl Can — Dijital Adli Bilişim & Siber Güvenlik Portföyü",
+                toastCopied: "Panoya kopyalandı",
+                toastCopyFail: "Kopyalama başarısız oldu.",
+                welcomeSub: "[+] Kali Linux Forensics & Security Environment v2026.1",
+                welcomeDesc: `Hoş geldiniz. Kullanılabilir komutları görmek için <span class="text-cyber-green font-semibold">'help'</span> yazabilir veya aşağıdaki hızlı komutları kullanabilirsiniz.`,
+                profile: {
+                    badge: "Adli Bilişim Mühendisliği Öğrencisi | Siber Güvenlik & Ağ Analizi",
+                    name: "Ata Anıl Can",
+                    location: "Elazığ, Türkiye",
+                    bio: "Fırat Üniversitesi Adli Bilişim Mühendisliği 3. sınıf öğrencisi. Dijital delil inceleme, ağ adli bilişimi (network forensics), ofansif/defansif siber güvenlik ve Python tabanlı veri analizi/otomasyon sistemleri üzerine çalışan mühendis adayı.",
+                    focusShort: "DFIR • Ağ Trafiği Analizi • Web Uygulama Güvenliği • Python Otomasyon",
+                    statusLabel: "Durum",
+                    statusValue: "Aktif / Staja Açık",
+                    deptLabel: "Bölüm",
+                    deptValue: "Adli Bilişim Müh. (3. Sınıf)",
+                    focusLabel: "Odak",
+                    focusValue: "DFIR & Ağ Analizi",
+                    locLabel: "Konum",
+                    ctaContact: "İletişime Geç",
+                    ctaTerminal: "Terminale Dön",
+                    copyBtn: "Kopyala"
+                },
+                education: {
+                    sectionTitle: "Eğitim",
+                    badge: "Lisans Eğitimi • 3. Sınıf",
+                    school: "Fırat Üniversitesi — Teknoloji Fakültesi",
+                    dept: "Adli Bilişim Mühendisliği",
+                    desc: "Dijital delil toplama ve koruma (acquisition), ağ adli bilişimi, kriptografi, sistem güvenliği, veri kurtarma ve bilişim hukuku alanlarında uygulamalı mühendislik eğitimi."
+                },
+                projects: {
+                    sectionTitle: "Öne Çıkan Projeler & Çalışmalar",
+                    items: [
+                        {
+                            title: "Adli Ağ Analizi ve Suç Örgütü İstihbarat Sistemi",
+                            tag: "DFIR / Graph Analysis",
+                            type: "Masaüstü Uygulaması",
+                            icon: "fa-diagram-project",
+                            accent: "green",
+                            desc: "İletişim kayıtlarını ve karmaşık ağ topolojilerini grafik teorisiyle analiz eden, kritik düğümleri (merkezi aktörleri) tespit edip interaktif olarak görselleştiren çapraz platform masaüstü adli analiz aracı.",
+                            tech: ["Python", "NetworkX", "Streamlit", "PyVis", "PyWebView", "Pandas"]
+                        },
+                        {
+                            title: "7/24 Otonom Veri & İçerik Otomasyon Altyapısı",
+                            tag: "Automation / Linux Server",
+                            type: "Sistem & Otomasyon",
+                            icon: "fa-server",
+                            accent: "cyan",
+                            desc: "Özel ev sunucusu (headless) üzerinde kesintisiz çalışan; web kaynaklarından otomatik veri toplayan ve medya işleme/dönüştürme boru hatlarını otonom yöneten otomasyon botları.",
+                            tech: ["Python", "Playwright", "yt-dlp", "FFmpeg", "Linux Server"]
+                        },
+                        {
+                            title: "CTF Çözümleri & Ağ Trafiği (PCAP) İncelemeleri",
+                            tag: "Packet Forensics / Offensive",
+                            type: "DFIR & Sızma Testi",
+                            icon: "fa-network-wired",
+                            accent: "emerald",
+                            desc: "TryHackMe Jr Penetration Tester yolu ve CyberDefenders ağ adli bilişimi laboratuvarlarında gerçekçi siber olay senaryolarının paket düzeyinde incelenmesi ve zafiyet analizleri.",
+                            tech: ["Wireshark", "tshark", "PCAP Analizi", "Kali Linux", "TryHackMe", "CyberDefenders"]
+                        }
+                    ]
+                },
+                certs: {
+                    sectionTitle: "Sertifikalar & Eğitim Programları",
+                    items: [
+                        {
+                            title: "Siber Vatan 2026 — Beyaz Şapkalı Hacker Sertifikası",
+                            year: "2026",
+                            desc: "40 saatlik yoğun ofansif ve defansif siber güvenlik programı: saldırı metodolojileri, zafiyet tarama ve değerlendirme, web uygulama güvenliği ve savunma stratejileri."
+                        },
+                        {
+                            title: "Code 23 — Siber Güvenlik Eğitim Programı",
+                            year: "Program",
+                            desc: "Temel ağ mimarisi, sistem güvenliği ve uygulamalı siber savunma atölyeleri."
+                        }
+                    ]
+                },
+                skills: {
+                    sectionTitle: "Teknik Yetenekler Matrisi",
+                    categories: [
+                        {
+                            title: "Adli Bilişim & Ağ Analizi",
+                            icon: "fa-magnifying-glass-chart",
+                            color: "text-cyber-green",
+                            items: ["Wireshark", "tshark", "PCAP Analizi", "Ağ Topolojisi Analizi", "Donanımsal İmajlama Temelleri (Tableau, Ditto)"]
+                        },
+                        {
+                            title: "Siber Güvenlik & Sızma Testi",
+                            icon: "fa-user-secret",
+                            color: "text-cyber-cyan",
+                            items: ["Kali Linux", "Web Güvenliği (SQLi, XSS, LFI, Command Injection)", "Kriptografi", "CTF"]
+                        },
+                        {
+                            title: "Yazılım & Otomasyon",
+                            icon: "fa-code",
+                            color: "text-emerald-400",
+                            items: ["Python (Pandas, NetworkX, Streamlit, Playwright)", "C / C++", "MATLAB", "Git", "Linux/Windows Sunucu Yönetimi"]
+                        }
+                    ]
+                },
+                contact: {
+                    sectionTitle: "İletişim & Bağlantılar",
+                    subtitle: "Staj fırsatları, adli bilişim projeleri veya teknik iş birlikleri için doğrudan ulaşabilirsiniz.",
+                    emailLabel: "E-posta",
+                    githubLabel: "GitHub"
+                },
+                terminalHelp: `
+                    <div class="space-y-2">
+                        <p class="text-cyber-cyan font-semibold">Kullanılabilir Sistem Komutları:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:text-sm pl-2 border-l-2 border-cyber-border">
+                            <div><span class="text-cyber-green font-semibold w-28 inline-block">whoami</span> <span class="text-slate-400">Hakkımda ve mühendislik özeti</span></div>
+                            <div><span class="text-cyber-green font-semibold w-28 inline-block">egitim</span> <span class="text-slate-400">Üniversite ve akademik geçmiş</span></div>
+                            <div><span class="text-cyber-green font-semibold w-28 inline-block">projeler</span> <span class="text-slate-400">Adli bilişim & yazılım projeleri</span></div>
+                            <div><span class="text-cyber-green font-semibold w-28 inline-block">sertifikalar</span> <span class="text-slate-400">Siber güvenlik sertifika ve eğitimleri</span></div>
+                            <div><span class="text-cyber-green font-semibold w-28 inline-block">yetenekler</span> <span class="text-slate-400">Teknik araçlar ve uzmanlık matrisi</span></div>
+                            <div><span class="text-cyber-green font-semibold w-28 inline-block">iletisim</span> <span class="text-slate-400">E-posta ve GitHub bağlantıları</span></div>
+                            <div><span class="text-cyber-cyan font-semibold w-28 inline-block">gui / klasik</span> <span class="text-slate-400">Klasik CV görünümüne geçiş yapar</span></div>
+                            <div><span class="text-rose-400 font-semibold w-28 inline-block">clear</span> <span class="text-slate-400">Terminal ekranını temizler</span></div>
+                        </div>
+                    </div>
+                `,
+                guiSwitching: "Klasik CV arayüzü başlatılıyor...",
+                cmdNotFound: (cmd) => `zsh: komut bulunamadı: ${cmd}. Mevcut komutlar için <span class="text-cyber-green">'help'</span> yazın.`
+            },
+            en: {
+                pageTitle: "Ata Anıl Can | Digital Forensics Engineering & Cybersecurity",
+                classicBtnLabel: "Classic CV",
+                inputPlaceholder: "type a command (e.g., help, projects, whoami)...",
+                mobileRunBtn: "Run",
+                quickLabel: "Commands:",
+                quickCmds: ['whoami', 'education', 'projects', 'certs', 'skills', 'contact', 'gui', 'clear'],
+                footerHint: `
+                    <span>Tip: Use <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">Tab</kbd> for autocomplete, <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">↑</kbd> <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">↓</kbd> for history.</span>
+                    <button onclick="switchMode('classic')" class="text-cyber-cyan hover:underline">Switch to Classic CV view →</button>
+                `,
+                footerCopy: "© 2026 Ata Anıl Can — Digital Forensics & Cybersecurity Portfolio",
+                toastCopied: "Copied to clipboard",
+                toastCopyFail: "Failed to copy.",
+                welcomeSub: "[+] Kali Linux Forensics & Security Environment v2026.1",
+                welcomeDesc: `Welcome. Type <span class="text-cyber-green font-semibold">'help'</span> to view available commands or click any quick-command pill below.`,
+                profile: {
+                    badge: "Digital Forensics Engineering Student | Cybersecurity & Network Analysis",
+                    name: "Ata Anıl Can",
+                    location: "Elazığ, Türkiye",
+                    bio: "Junior (3rd-year) Digital Forensics Engineering student at Fırat University. Focused on digital evidence acquisition, network forensics, offensive/defensive cybersecurity, and Python-driven data analysis and automation systems.",
+                    focusShort: "DFIR • Network Traffic Analysis • Web App Security • Python Automation",
+                    statusLabel: "Status",
+                    statusValue: "Active / Open to Internships",
+                    deptLabel: "Major",
+                    deptValue: "Digital Forensics Eng. (Junior)",
+                    focusLabel: "Focus",
+                    focusValue: "DFIR & Network Analysis",
+                    locLabel: "Location",
+                    ctaContact: "Get in Touch",
+                    ctaTerminal: "Back to Terminal",
+                    copyBtn: "Copy"
+                },
+                education: {
+                    sectionTitle: "Education",
+                    badge: "B.Sc. Degree • Junior Year (3rd Year)",
+                    school: "Fırat University — Faculty of Technology",
+                    dept: "Digital Forensics Engineering",
+                    desc: "Engineering coursework and hands-on training in digital evidence acquisition, network forensics, cryptography, system security, data recovery, and cyber law."
+                },
+                projects: {
+                    sectionTitle: "Featured Projects & Research",
+                    items: [
+                        {
+                            title: "Forensic Network Analysis & Criminal Intelligence System",
+                            tag: "DFIR / Graph Analysis",
+                            type: "Desktop Application",
+                            icon: "fa-diagram-project",
+                            accent: "green",
+                            desc: "Cross-platform desktop intelligence tool built to map communication graphs, identify central actors, and interactively visualize suspicious network topologies using graph theory.",
+                            tech: ["Python", "NetworkX", "Streamlit", "PyVis", "PyWebView", "Pandas"]
+                        },
+                        {
+                            title: "24/7 Autonomous Scraping & Media Pipeline",
+                            tag: "Automation / Linux Server",
+                            type: "Systems & Automation",
+                            icon: "fa-server",
+                            accent: "cyan",
+                            desc: "Headless server automation bots running continuously on a dedicated home server, orchestrating automated web data collection and media processing pipelines.",
+                            tech: ["Python", "Playwright", "yt-dlp", "FFmpeg", "Linux Server"]
+                        },
+                        {
+                            title: "CTF Write-ups & PCAP Forensics",
+                            tag: "Packet Forensics / Offensive",
+                            type: "DFIR & Pentesting",
+                            icon: "fa-network-wired",
+                            accent: "emerald",
+                            desc: "Hands-on penetration testing labs (TryHackMe Jr Penetration Tester path) and packet-level incident investigations using Wireshark, tshark, and Kali Linux (CyberDefenders).",
+                            tech: ["Wireshark", "tshark", "PCAP Analysis", "Kali Linux", "TryHackMe", "CyberDefenders"]
+                        }
+                    ]
+                },
+                certs: {
+                    sectionTitle: "Certifications & Training",
+                    items: [
+                        {
+                            title: "Siber Vatan 2026 — White Hat Hacker Certificate",
+                            year: "2026",
+                            desc: "40-hour intensive offensive & defensive cybersecurity program covering attack methodologies, vulnerability assessment, web application security, and defense strategies."
+                        },
+                        {
+                            title: "Code 23 — Cybersecurity Training Program",
+                            year: "Program",
+                            desc: "Core network architecture, system hardening, and practical cyber defense workshops."
+                        }
+                    ]
+                },
+                skills: {
+                    sectionTitle: "Technical Skills Matrix",
+                    categories: [
+                        {
+                            title: "Digital Forensics & Network Analysis",
+                            icon: "fa-magnifying-glass-chart",
+                            color: "text-cyber-green",
+                            items: ["Wireshark", "tshark", "PCAP Analysis", "Network Topology Analysis", "Hardware Imaging Fundamentals (Tableau, Ditto)"]
+                        },
+                        {
+                            title: "Cybersecurity & Penetration Testing",
+                            icon: "fa-user-secret",
+                            color: "text-cyber-cyan",
+                            items: ["Kali Linux", "Web Security (SQLi, XSS, LFI, Command Injection)", "Cryptography", "CTF"]
+                        },
+                        {
+                            title: "Software & Automation",
+                            icon: "fa-code",
+                            color: "text-emerald-400",
+                            items: ["Python (Pandas, NetworkX, Streamlit, Playwright)", "C / C++", "MATLAB", "Git", "Linux/Windows Server Administration"]
+                        }
+                    ]
+                },
+                contact: {
+                    sectionTitle: "Contact & Links",
+                    subtitle: "Feel free to reach out for internship opportunities, digital forensics projects, or technical collaborations.",
+                    emailLabel: "Email",
+                    githubLabel: "GitHub"
+                },
+                terminalHelp: `
+                    <div class="space-y-2">
+                        <p class="text-cyber-cyan font-semibold">Available System Commands:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:text-sm pl-2 border-l-2 border-cyber-border">
+                            <div><span class="text-cyber-green font-semibold w-28 inline-block">whoami</span> <span class="text-slate-400">About me & engineering summary</span></div>
+                            <div><span class="text-cyber-green font-semibold w-28 inline-block">education</span> <span class="text-slate-400">University & academic background</span></div>
+                            <div><span class="text-cyber-green font-semibold w-28 inline-block">projects</span> <span class="text-slate-400">Digital forensics & software projects</span></div>
+                            <div><span class="text-cyber-green font-semibold w-28 inline-block">certs</span> <span class="text-slate-400">Cybersecurity certifications & training</span></div>
+                            <div><span class="text-cyber-green font-semibold w-28 inline-block">skills</span> <span class="text-slate-400">Technical tools & expertise matrix</span></div>
+                            <div><span class="text-cyber-green font-semibold w-28 inline-block">contact</span> <span class="text-slate-400">Email & GitHub profile links</span></div>
+                            <div><span class="text-cyber-cyan font-semibold w-28 inline-block">gui</span> <span class="text-slate-400">Switch to Classic CV GUI view</span></div>
+                            <div><span class="text-rose-400 font-semibold w-28 inline-block">clear</span> <span class="text-slate-400">Clear terminal screen</span></div>
+                        </div>
+                    </div>
+                `,
+                guiSwitching: "Launching Classic CV GUI interface...",
+                cmdNotFound: (cmd) => `zsh: command not found: ${cmd}. Type <span class="text-cyber-green">'help'</span> for available commands.`
+            }
+        };
+
+        // Panoya Kopyalama ve Bildirim Gösterme
+        function copyToClipboard(text) {
+            const t = contentData[currentLang];
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${t.toastCopied}: ${text}`);
+            } catch (err) {
+                showToast(t.toastCopyFail);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // Dil Değiştirme Fonksiyonu (TR | EN)
+        function setLanguage(lang) {
+            if (currentLang === lang) return;
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            // Dil Buton Stillerini Güncelle
+            if (lang === 'tr') {
+                btnLangTr.className = "px-2 sm:px-2.5 py-1 rounded-lg font-semibold transition-all bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/30";
+                btnLangEn.className = "px-2 sm:px-2.5 py-1 rounded-lg font-semibold transition-all text-slate-400 hover:text-slate-200 border border-transparent";
+            } else {
+                btnLangEn.className = "px-2 sm:px-2.5 py-1 rounded-lg font-semibold transition-all bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/30";
+                btnLangTr.className = "px-2 sm:px-2.5 py-1 rounded-lg font-semibold transition-all text-slate-400 hover:text-slate-200 border border-transparent";
+            }
+
+            updateUIForLanguage();
+        }
+
+        function updateUIForLanguage() {
+            const t = contentData[currentLang];
+            document.title = t.pageTitle;
+            labelModeClassic.textContent = t.classicBtnLabel;
+            terminalInput.placeholder = t.inputPlaceholder;
+            btnMobileRun.textContent = t.mobileRunBtn;
+            footerCopyright.textContent = t.footerCopy;
+            terminalFooterHint.innerHTML = t.footerHint;
+
+            // Hızlı Komut Çubuğunu Güncelle
+            renderQuickCommands();
+
+            // Terminal Karşılama Ekranını ve Son Komutları Yenile
+            renderWelcomeBanner();
+
+            // Klasik CV Görünümünü Yeniden Oluştur
+            renderClassicView();
+        }
+
+        function renderQuickCommands() {
+            const t = contentData[currentLang];
+            const buttonsHTML = t.quickCmds.map(cmd => {
+                if (cmd === 'clear') {
+                    return `<button onclick="executeQuickCommand('${cmd}')" class="shrink-0 px-2.5 py-1 rounded-md bg-rose-950/40 hover:bg-rose-900/50 text-rose-300 border border-rose-800/40 font-mono text-xs transition-all">${cmd}</button>`;
+                }
+                if (cmd === 'gui') {
+                    return `<button onclick="executeQuickCommand('${cmd}')" class="shrink-0 px-2.5 py-1 rounded-md bg-cyber-cyan/10 hover:bg-cyber-cyan/20 text-cyber-cyan border border-cyber-cyan/30 font-mono text-xs transition-all">${cmd}</button>`;
+                }
+                return `<button onclick="executeQuickCommand('${cmd}')" class="shrink-0 px-2.5 py-1 rounded-md bg-cyber-card hover:bg-cyber-green/20 text-slate-300 hover:text-cyber-green border border-cyber-border hover:border-cyber-green/40 font-mono text-xs transition-all">${cmd}</button>`;
+            }).join('');
+
+            quickCommandsBar.innerHTML = `
+                <span class="text-[11px] font-mono text-slate-500 shrink-0 mr-1">${t.quickLabel}</span>
+                ${buttonsHTML}
+            `;
+        }
+
+        // Terminal ile Klasik CV Görünümü Arasında Geçiş
+        function switchMode(mode) {
+            currentMode = mode;
+            if (mode === 'terminal') {
+                classicView.classList.add('hidden');
+                terminalView.classList.remove('hidden');
+                
+                btnTerminal.className = "flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-medium transition-all bg-cyber-green/15 text-cyber-green border border-cyber-green/30 shadow-sm";
+                btnClassic.className = "flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-slate-200 border border-transparent";
+                
+                setTimeout(() => focusTerminalInput(), 50);
+            } else {
+                terminalView.classList.add('hidden');
+                classicView.classList.remove('hidden');
+                
+                btnClassic.className = "flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/30 shadow-sm";
+                btnTerminal.className = "flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-medium transition-all text-slate-400 hover:text-slate-200 border border-transparent";
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function focusTerminalInput() {
+            if (window.getSelection().toString().length === 0) {
+                terminalInput.focus();
+            }
+        }
+
+        // Açılış Karşılama Çıktısı
+        function renderWelcomeBanner() {
+            const t = contentData[currentLang];
+            const bannerHTML = `
+                <div class="space-y-3 border-b border-cyber-border/80 pb-4">
+                    <pre class="text-cyber-green text-[10px] sm:text-xs leading-tight overflow-x-auto select-none font-bold">
+    _   _          _          _ _    ___          
+   /_\\ | |_ __ _  /_\\  _ _   (_| |  / __|__ _ _ _  
+  / _ \\|  _/ _\` |/ _ \\| ' \\  | | | | (__/ _\` | ' \\ 
+ /_/ \\_\\\\__\\__,_/_/ \\_\\_||_| |_|_|  \\___\\__,_|_||_|
+                    </pre>
+                    <div class="text-slate-300">
+                        <p class="text-cyber-cyan font-semibold">${t.welcomeSub}</p>
+                        <p class="text-slate-400 text-xs mt-1">${t.welcomeDesc}</p>
+                    </div>
+                </div>
+            `;
+            terminalOutput.innerHTML = bannerHTML;
+        }
+
+        // Klasik CV Görünümünü Dinamik Olarak Oluştur (TR / EN)
+        function renderClassicView() {
+            const t = contentData[currentLang];
+
+            const projectsHTML = t.projects.items.map(proj => {
+                const hoverBorder = proj.accent === 'cyan' ? 'hover:border-cyber-cyan/50' : 'hover:border-cyber-green/50';
+                const iconBg = proj.accent === 'cyan' ? 'bg-cyber-cyan/10 text-cyber-cyan' : 'bg-cyber-green/10 text-cyber-green';
+                const titleHover = proj.accent === 'cyan' ? 'group-hover:text-cyber-cyan' : 'group-hover:text-cyber-green';
+                const badges = proj.tech.map((item, idx) => 
+                    `<span class="px-2 py-1 rounded bg-cyber-card ${idx === 0 ? 'text-cyber-cyan' : 'text-slate-300'}">${item}</span>`
+                ).join('');
+
+                return `
+                    <article class="bg-cyber-surface/95 border border-cyber-border ${hoverBorder} rounded-2xl p-6 flex flex-col justify-between transition-all group shadow-lg">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="p-2.5 rounded-xl ${iconBg}">
+                                    <i class="fa-solid ${proj.icon} text-lg"></i>
+                                </span>
+                                <span class="font-mono text-xs text-slate-400">${proj.type}</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-white ${titleHover} transition-colors">
+                                ${proj.title}
+                            </h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                ${proj.desc}
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-5 border-t border-cyber-border/70 flex flex-wrap gap-1.5 font-mono text-[11px]">
+                            ${badges}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            const certsHTML = t.certs.items.map((cert, idx) => `
+                <div class="relative pl-5 border-l-2 ${idx === 0 ? 'border-cyber-cyan/60' : 'border-slate-600'} space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-base font-semibold text-white">${cert.title}</h3>
+                        <span class="font-mono text-xs ${idx === 0 ? 'text-cyber-cyan' : 'text-slate-400'} shrink-0">${cert.year}</span>
+                    </div>
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">${cert.desc}</p>
+                </div>
+            `).join('');
+
+            const skillsHTML = t.skills.categories.map(cat => `
+                <div class="bg-cyber-bg/70 border border-cyber-border rounded-xl p-5 space-y-3">
+                    <h3 class="font-mono text-sm font-semibold ${cat.color} flex items-center gap-2">
+                        <i class="fa-solid ${cat.icon}"></i>
+                        <span>${cat.title}</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono">
+                        ${cat.items.map(s => `<span class="px-2.5 py-1 rounded-md bg-cyber-card border border-cyber-border text-slate-200">${s}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            classicView.innerHTML = `
+                <!-- Hero Bölümü -->
+                <section class="bg-cyber-surface/95 border border-cyber-border rounded-2xl p-6 sm:p-10 relative overflow-hidden shadow-xl">
+                    <div class="absolute top-0 right-0 w-72 h-72 bg-cyber-green/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+                    <div class="absolute bottom-0 left-0 w-72 h-72 bg-cyber-cyan/5 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none"></div>
+                    
+                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                        <div class="space-y-4 max-w-2xl">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyber-green/10 border border-cyber-green/30 text-cyber-green font-mono text-xs">
+                                <i class="fa-solid fa-fingerprint"></i>
+                                <span>${t.profile.badge}</span>
+                            </div>
+                            <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                                ${t.profile.name}
+                            </h1>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                ${t.profile.bio}
+                            </p>
+                            
+                            <!-- Doğrudan E-posta ve GitHub Bağlantıları -->
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <a href="mailto:ataanilcan06@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyber-green text-slate-950 font-semibold text-sm hover:bg-emerald-400 transition-colors">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <span>ataanilcan06@gmail.com</span>
+                                </a>
+                                <button onclick="copyToClipboard('ataanilcan06@gmail.com')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-cyber-card hover:bg-cyber-green/15 text-slate-200 hover:text-cyber-green border border-cyber-border hover:border-cyber-green/40 font-mono text-xs sm:text-sm transition-all" title="${t.profile.copyBtn}">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>${t.profile.copyBtn}</span>
+                                </button>
+                                <a href="https://github.com/ataanilcan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyber-card hover:bg-cyber-cyan/15 text-slate-200 hover:text-cyber-cyan border border-cyber-border hover:border-cyber-cyan/40 font-mono text-xs sm:text-sm transition-all">
+                                    <i class="fa-brands fa-github text-base"></i>
+                                    <span>github.com/ataanilcan</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Sağ Taraf Özet Bilgi Kartı -->
+                        <div class="bg-cyber-bg/90 border border-cyber-border rounded-xl p-5 font-mono text-xs space-y-3 shrink-0 lg:w-72">
+                            <div class="flex items-center justify-between border-b border-cyber-border pb-2.5">
+                                <span class="text-slate-400">${t.profile.statusLabel}</span>
+                                <span class="text-cyber-green flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-cyber-green"></span> ${t.profile.statusValue}
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between border-b border-cyber-border pb-2.5">
+                                <span class="text-slate-400">${t.profile.deptLabel}</span>
+                                <span class="text-slate-200">${t.profile.deptValue}</span>
+                            </div>
+                            <div class="flex items-center justify-between border-b border-cyber-border pb-2.5">
+                                <span class="text-slate-400">${t.profile.focusLabel}</span>
+                                <span class="text-cyber-cyan">${t.profile.focusValue}</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-400">${t.profile.locLabel}</span>
+                                <span class="text-slate-200">${t.profile.location}</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Öne Çıkan Projeler -->
+                <section class="space-y-5">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-code-branch text-cyber-cyan text-lg"></i>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">${t.projects.sectionTitle}</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        ${projectsHTML}
+                    </div>
+                </section>
+
+                <!-- Eğitim & Sertifikalar (2 Sütun) -->
+                <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Eğitim -->
+                    <div class="bg-cyber-surface/95 border border-cyber-border rounded-2xl p-6 space-y-5 shadow-lg">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-graduation-cap text-cyber-green text-lg"></i>
+                            <h2 class="text-xl font-bold text-white">${t.education.sectionTitle}</h2>
+                        </div>
+                        <div class="relative pl-5 border-l-2 border-cyber-green/50 space-y-2">
+                            <span class="inline-block px-2.5 py-0.5 rounded bg-cyber-green/10 text-cyber-green font-mono text-xs">${t.education.badge}</span>
+                            <h3 class="text-base sm:text-lg font-semibold text-white">${t.education.school}</h3>
+                            <p class="text-cyber-cyan text-sm font-medium">${t.education.dept}</p>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed pt-1">
+                                ${t.education.desc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Sertifikalar -->
+                    <div class="bg-cyber-surface/95 border border-cyber-border rounded-2xl p-6 space-y-5 shadow-lg">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-certificate text-cyber-cyan text-lg"></i>
+                            <h2 class="text-xl font-bold text-white">${t.certs.sectionTitle}</h2>
+                        </div>
+                        <div class="space-y-4">
+                            ${certsHTML}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Teknik Yetenekler Matrisi -->
+                <section class="bg-cyber-surface/95 border border-cyber-border rounded-2xl p-6 sm:p-8 space-y-6 shadow-lg">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-layer-group text-cyber-green text-lg"></i>
+                        <h2 class="text-xl font-bold text-white">${t.skills.sectionTitle}</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        ${skillsHTML}
+                    </div>
+                </section>
+
+                <!-- İletişim Kartı -->
+                <section id="iletisim-kart" class="bg-cyber-surface/95 border border-cyber-border rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-lg">
+                    <div class="space-y-1 max-w-xl">
+                        <h2 class="text-xl font-bold text-white">${t.contact.sectionTitle}</h2>
+                        <p class="text-slate-400 text-sm">${t.contact.subtitle}</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 font-mono text-xs sm:text-sm">
+                        <div class="flex items-center rounded-xl bg-cyber-card border border-cyber-border overflow-hidden">
+                            <a href="mailto:ataanilcan06@gmail.com" class="flex items-center gap-2 px-4 py-2.5 text-slate-200 hover:text-cyber-green transition-colors">
+                                <i class="fa-solid fa-envelope text-cyber-green"></i>
+                                <span>ataanilcan06@gmail.com</span>
+                            </a>
+                            <button onclick="copyToClipboard('ataanilcan06@gmail.com')" class="px-3 py-2.5 bg-cyber-green/15 hover:bg-cyber-green/25 text-cyber-green border-l border-cyber-border transition-colors" title="${t.profile.copyBtn}">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                        <a href="https://github.com/ataanilcan" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyber-card hover:bg-cyber-cyan/15 text-slate-200 hover:text-cyber-cyan border border-cyber-border hover:border-cyber-cyan/40 transition-all">
+                            <i class="fa-brands fa-github text-base"></i>
+                            <span>github.com/ataanilcan</span>
+                        </a>
+                        <button onclick="switchMode('terminal')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyber-bg hover:bg-slate-800 text-slate-300 border border-cyber-border transition-all">
+                            <i class="fa-solid fa-terminal text-cyber-green"></i>
+                            <span>${t.profile.ctaTerminal}</span>
+                        </button>
+                    </div>
+                </section>
+            `;
+        }
+
+        // Komut Çıktılarını Oluşturan Fonksiyon (TR & EN Destekli)
+        function getCommandResponse(rawCmd) {
+            const t = contentData[currentLang];
+            const cleanCmd = rawCmd.trim().toLowerCase();
+            const baseCmd = cleanCmd.split(' ')[0];
+
+            switch (baseCmd) {
+                case 'help':
+                case 'yardim':
+                case 'yardım':
+                    return t.terminalHelp;
+
+                case 'whoami':
+                case 'hakkimda':
+                case 'hakkımda':
+                case 'about':
+                    return `
+                        <div class="bg-cyber-card/60 border border-cyber-border rounded-xl p-4 space-y-2">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2 text-cyber-green font-bold">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                    <span>${t.profile.name}</span>
+                                </div>
+                                <span class="text-xs text-slate-400"><i class="fa-solid fa-location-dot text-cyber-cyan mr-1"></i>${t.profile.location}</span>
+                            </div>
+                            <p class="text-slate-300 leading-relaxed">${t.profile.bio}</p>
+                            <div class="text-xs text-slate-400 pt-1">
+                                <span class="text-cyber-cyan">${t.profile.focusShort}</span>
+                            </div>
+                        </div>
+                    `;
+
+                case 'egitim':
+                case 'eğitim':
+                case 'education':
+                    return `
+                        <div class="pl-3 border-l-2 border-cyber-green space-y-1">
+                            <p class="text-cyber-green font-semibold">[+] ${t.education.school}</p>
+                            <p class="text-slate-200 font-medium">${t.education.dept} (${t.education.badge})</p>
+                            <p class="text-slate-400 text-xs sm:text-sm">${t.education.desc}</p>
+                        </div>
+                    `;
+
+                case 'projeler':
+                case 'projects':
+                    return `
+                        <div class="space-y-3">
+                            ${t.projects.items.map((p, i) => `
+                                <div class="bg-cyber-card/50 border border-cyber-border rounded-lg p-3.5 space-y-1.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="text-cyber-green font-semibold">${i + 1}) ${p.title}</span>
+                                        <span class="text-[11px] px-2 py-0.5 rounded bg-cyber-green/10 text-cyber-green">${p.tag}</span>
+                                    </div>
+                                    <p class="text-slate-300 text-xs sm:text-sm">${p.desc}</p>
+                                    <p class="text-xs text-cyber-cyan">Stack: ${p.tech.join(', ')}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+
+                case 'sertifikalar':
+                case 'certs':
+                case 'certifications':
+                    return `
+                        <div class="space-y-3 pl-3 border-l-2 border-cyber-cyan">
+                            ${t.certs.items.map(c => `
+                                <div>
+                                    <p class="text-cyber-cyan font-semibold">[*] ${c.title}</p>
+                                    <p class="text-slate-300 text-xs sm:text-sm">${c.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+
+                case 'yetenekler':
+                case 'skills':
+                    return `
+                        <div class="space-y-2.5">
+                            ${t.skills.categories.map(cat => `
+                                <div>
+                                    <span class="${cat.color} font-semibold block">▸ ${cat.title}:</span>
+                                    <span class="text-slate-300 pl-3 block">${cat.items.join(', ')}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+
+                case 'iletisim':
+                case 'iletişim':
+                case 'contact':
+                    return `
+                        <div class="bg-cyber-card/60 border border-cyber-border rounded-xl p-4 space-y-2.5">
+                            <p class="text-cyber-cyan font-semibold">${t.contact.sectionTitle}:</p>
+                            <div class="space-y-2 text-xs sm:text-sm">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-slate-400 w-20">${t.contact.emailLabel}:</span>
+                                    <a href="mailto:ataanilcan06@gmail.com" class="text-slate-100 hover:text-cyber-green underline decoration-cyber-green/50">ataanilcan06@gmail.com</a>
+                                    <button onclick="copyToClipboard('ataanilcan06@gmail.com')" class="px-2.5 py-0.5 rounded bg-cyber-green/20 text-cyber-green hover:bg-cyber-green/30 text-xs transition-colors">
+                                        [${t.profile.copyBtn}]
+                                    </button>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-slate-400 w-20">${t.contact.githubLabel}:</span>
+                                    <a href="https://github.com/ataanilcan" target="_blank" rel="noopener noreferrer" class="text-cyber-cyan hover:underline">github.com/ataanilcan</a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                // Sistem Simülasyon Komutları
+                case 'ls':
+                    return `
+                        <div class="flex flex-wrap gap-4 text-cyber-cyan">
+                            <span>whoami.txt</span>
+                            <span>${currentLang === 'tr' ? 'egitim.log' : 'education.log'}</span>
+                            <span class="text-cyber-green font-semibold">${currentLang === 'tr' ? 'projeler/' : 'projects/'}</span>
+                            <span>${currentLang === 'tr' ? 'sertifikalar.pem' : 'certs.pem'}</span>
+                            <span>${currentLang === 'tr' ? 'yetenekler.json' : 'skills.json'}</span>
+                            <span>${currentLang === 'tr' ? 'iletisim.sh' : 'contact.sh'}</span>
+                        </div>
+                    `;
+
+                case 'pwd':
+                    return `<p class="text-slate-300">/home/ata/portfolio</p>`;
+
+                case 'uname':
+                    return `<p class="text-slate-300">Linux forensics 6.8.11-amd64 #1 SMP PREEMPT_DYNAMIC Kali x86_64 GNU/Linux</p>`;
+
+                case 'sudo':
+                    return `<p class="text-rose-400">ata is not in the sudoers file. This incident will be reported.</p>`;
+
+                default:
+                    return `<p class="text-rose-400">${t.cmdNotFound(escapeHTML(baseCmd))}</p>`;
+            }
+        }
+
+        // XSS Koruması için HTML Kaçış Fonksiyonu
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
+
+        // Komutu Çalıştır ve Ekrana Bas
+        function processCommand(cmd) {
+            const trimmed = cmd.trim();
+            if (!trimmed) return;
+
+            commandHistory.push(trimmed);
+            historyIndex = commandHistory.length;
+
+            const lower = trimmed.toLowerCase();
+
+            if (lower === 'clear' || lower === 'temizle') {
+                terminalOutput.innerHTML = '';
+                return;
+            }
+
+            if (lower === 'gui' || lower === 'klasik') {
+                appendCommandBlock(trimmed, `<p class="text-cyber-cyan">${contentData[currentLang].guiSwitching}</p>`);
+                setTimeout(() => switchMode('classic'), 350);
+                return;
+            }
+
+            const responseHTML = getCommandResponse(trimmed);
+            appendCommandBlock(trimmed, responseHTML);
+        }
+
+        function appendCommandBlock(commandText, outputHTML) {
+            const block = document.createElement('div');
+            block.className = 'space-y-2';
+            block.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <span class="text-cyber-green font-semibold shrink-0">ata@forensics:~$</span>
+                    <span class="text-slate-100 break-all">${escapeHTML(commandText)}</span>
+                </div>
+                <div class="pl-1 sm:pl-2">
+                    ${outputHTML}
+                </div>
+            `;
+            terminalOutput.appendChild(block);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        }
+
+        function executeQuickCommand(cmd) {
+            terminalInput.value = '';
+            processCommand(cmd);
+            focusTerminalInput();
+        }
+
+        function handleManualSubmit() {
+            const val = terminalInput.value;
+            terminalInput.value = '';
+            processCommand(val);
+            focusTerminalInput();
+        }
+
+        // Klavye Olayları (Enter, Yukarı/Aşağı Ok, Tab Otomatik Tamamlama)
+        terminalInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const val = this.value;
+                this.value = '';
+                processCommand(val);
+            } 
+            else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (historyIndex > 0) {
+                    historyIndex--;
+                    this.value = commandHistory[historyIndex];
+                }
+            } 
+            else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (historyIndex < commandHistory.length - 1) {
+                    historyIndex++;
+                    this.value = commandHistory[historyIndex];
+                } else {
+                    historyIndex = commandHistory.length;
+                    this.value = '';
+                }
+            } 
+            else if (e.key === 'Tab') {
+                e.preventDefault();
+                const currentVal = this.value.trim().toLowerCase();
+                if (!currentVal) return;
+
+                const matches = availableCommands.filter(c => c.startsWith(currentVal));
+                if (matches.length === 1) {
+                    this.value = matches[0];
+                } else if (matches.length > 1) {
+                    appendCommandBlock(this.value, `<p class="text-slate-400">${matches.join('   ')}</p>`);
+                }
+            }
+        });
+
+        // Sayfa Yüklendiğinde Başlat
+        window.addEventListener('DOMContentLoaded', () => {
+            updateUIForLanguage();
+            focusTerminalInput();
+        });
+    </script>
+</body>
+</html>
