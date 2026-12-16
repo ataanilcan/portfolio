@@ -114,9 +114,10 @@
         <div style="padding: 24px; max-width: 800px; margin: 0 auto; font-family: sans-serif;">
             <h1>Ata Anıl Can — DFIR & Siber Güvenlik</h1>
             <p>Fırat Üniversitesi Adli Bilişim Mühendisliği 3. sınıf öğrencisi. Dijital delil inceleme (DFIR), ağ adli bilişimi, siber güvenlik ve Python otomasyon projeleri.</p>
-            <p>Canlı Projeler:
+            <p>Projeler:
                 <a href="https://ataanilcan.github.io/triage-kit/">Forensic Triage Kit</a> |
-                <a href="https://ataanilcan.github.io/pcap-inspector/">PCAP Ağ Trafiği Analizörü (pcap-inspector)</a>
+                <a href="https://ataanilcan.github.io/pcap-inspector/">PCAP Ağ Trafiği Analizörü (pcap-inspector)</a> |
+                <a href="https://github.com/ataanilcan/forensic-network-analysis">Adli Ağ Analizi ve Suç Örgütü İstihbarat Sistemi</a>
             </p>
             <p>İletişim: ataanilcan06@gmail.com | GitHub: github.com/ataanilcan | LinkedIn: linkedin.com/in/ata-anıl-can-9ab67828b</p>
         </div>
@@ -382,6 +383,7 @@
                             type: "Masaüstü Uygulaması",
                             icon: "fa-diagram-project",
                             accent: "green",
+                            repoUrl: "https://github.com/ataanilcan/forensic-network-analysis",
                             desc: "İletişim kayıtlarını ve karmaşık ağ topolojilerini grafik teorisiyle analiz eden, kritik düğümleri (merkezi aktörleri) tespit edip interaktif olarak görselleştiren çapraz platform masaüstü adli analiz aracı.",
                             tech: ["Python", "NetworkX", "Streamlit", "PyVis", "PyWebView", "Pandas"]
                         },
@@ -599,6 +601,7 @@
                             type: "Desktop Application",
                             icon: "fa-diagram-project",
                             accent: "green",
+                            repoUrl: "https://github.com/ataanilcan/forensic-network-analysis",
                             desc: "Cross-platform desktop intelligence tool built to map communication graphs, identify central actors, and interactively visualize suspicious network topologies using graph theory.",
                             tech: ["Python", "NetworkX", "Streamlit", "PyVis", "PyWebView", "Pandas"]
                         },
@@ -886,7 +889,8 @@
             const t = contentData[currentLang];
 
             const projectsHTML = t.projects.items.map(proj => {
-                const isInteractive = Boolean(proj.liveUrl);
+                const primaryUrl = proj.liveUrl || proj.repoUrl;
+                const isInteractive = Boolean(primaryUrl);
                 const isCyan = proj.accent === 'cyan';
 
                 const borderStyle = proj.featured
@@ -894,8 +898,8 @@
                         ? 'border-cyber-cyan/45 hover:border-cyber-cyan cursor-pointer ring-1 ring-cyber-cyan/10'
                         : 'border-cyber-green/45 hover:border-cyber-green cursor-pointer ring-1 ring-cyber-green/10')
                     : (isCyan
-                        ? 'border-cyber-border hover:border-cyber-cyan/50'
-                        : 'border-cyber-border hover:border-cyber-green/50');
+                        ? `border-cyber-border hover:border-cyber-cyan/50 ${isInteractive ? 'cursor-pointer' : ''}`
+                        : `border-cyber-border hover:border-cyber-green/50 ${isInteractive ? 'cursor-pointer' : ''}`);
 
                 const iconBg = isCyan ? 'bg-cyber-cyan/10 text-cyber-cyan' : 'bg-cyber-green/10 text-cyber-green';
                 const titleHover = isCyan ? 'group-hover:text-cyber-cyan' : 'group-hover:text-cyber-green';
@@ -905,7 +909,7 @@
                 ).join('');
 
                 const cardClickAttr = isInteractive
-                    ? `onclick="window.open('${proj.liveUrl}', '_blank', 'noopener,noreferrer')"`
+                    ? `onclick="window.open('${primaryUrl}', '_blank', 'noopener,noreferrer')"`
                     : '';
 
                 const liveStatusBadge = proj.featured
