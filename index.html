@@ -402,6 +402,11 @@
                     sectionTitle: "Sertifikalar & Eğitim Programları",
                     items: [
                         {
+                            title: "Coderspace — Siber Güvenlik Okulu (48 Saat)",
+                            year: "2026",
+                            desc: "48 saatlik uygulamalı siber güvenlik programı: Ağ güvenliği (FortiGate Firewall, FortiDeceptor Honeypot, FortiPAM), SOC operasyonları (QRadar SIEM, CrowdStrike EDR), Linux sistem yönetimi, Web Pentest (Burp Suite, SQLMap) ve CTF çözümleri."
+                        },
+                        {
                             title: "Siber Vatan 2026 — Beyaz Şapkalı Hacker Sertifikası",
                             year: "2026",
                             desc: "40 saatlik yoğun ofansif ve defansif siber güvenlik programı: saldırı metodolojileri, zafiyet tarama ve değerlendirme, web uygulama güvenliği ve savunma stratejileri."
@@ -619,6 +624,11 @@
                 certs: {
                     sectionTitle: "Certifications & Training",
                     items: [
+                        {
+                            title: "Coderspace — Cybersecurity School (48 Hours)",
+                            year: "2026",
+                            desc: "48-hour hands-on cybersecurity program covering network security (FortiGate Firewall, FortiDeceptor Honeypot, FortiPAM), SOC operations (QRadar SIEM, CrowdStrike EDR), Linux administration, Web Pentesting (Burp Suite, SQLMap), and CTF challenges."
+                        },
                         {
                             title: "Siber Vatan 2026 — White Hat Hacker Certificate",
                             year: "2026",
@@ -966,10 +976,10 @@
             }).join('');
 
             const certsHTML = t.certs.items.map((cert, idx) => `
-                <div class="relative pl-5 border-l-2 ${idx === 0 ? 'border-cyber-cyan/60' : 'border-slate-600'} space-y-1">
+                <div class="relative pl-5 border-l-2 ${idx < 2 ? 'border-cyber-cyan/60' : 'border-slate-600'} space-y-1">
                     <div class="flex items-center justify-between gap-2">
                         <h3 class="text-base font-semibold text-white">${cert.title}</h3>
-                        <span class="font-mono text-xs ${idx === 0 ? 'text-cyber-cyan' : 'text-slate-400'} shrink-0">${cert.year}</span>
+                        <span class="font-mono text-xs ${idx < 2 ? 'text-cyber-cyan' : 'text-slate-400'} shrink-0">${cert.year}</span>
                     </div>
                     <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">${cert.desc}</p>
                 </div>
