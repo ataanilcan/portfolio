@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ata Anıl Can | DFIR & Siber Güvenlik</title>
     <meta name="description" content="Ata Anıl Can — Fırat Üniversitesi Adli Bilişim Mühendisliği 3. sınıf öğrencisi. Dijital delil inceleme (DFIR), ağ adli bilişimi, siber güvenlik ve Python otomasyon portföyü.">
-    <meta name="keywords" content="Ata Anıl Can, Adli Bilişim Mühendisliği, Digital Forensics, DFIR, Siber Güvenlik, Ağ Analizi, PCAP, Python, Fırat Üniversitesi">
+    <meta name="keywords" content="Ata Anıl Can, Adli Bilişim Mühendisliği, Digital Forensics, DFIR, Siber Güvenlik, Ağ Analizi, PCAP, Python, Fırat Üniversitesi, Forensic Triage Kit">
     <meta name="author" content="Ata Anıl Can">
     <meta name="theme-color" content="#0a0e17">
 
@@ -114,6 +114,7 @@
         <div style="padding: 24px; max-width: 800px; margin: 0 auto; font-family: sans-serif;">
             <h1>Ata Anıl Can — DFIR & Siber Güvenlik</h1>
             <p>Fırat Üniversitesi Adli Bilişim Mühendisliği 3. sınıf öğrencisi. Dijital delil inceleme (DFIR), ağ adli bilişimi, siber güvenlik ve Python otomasyon projeleri.</p>
+            <p>Canlı Proje: <a href="https://ataanilcan.github.io/triage-kit/">Tarayıcı Tabanlı Adli Bilişim Triyaj Aracı (Forensic Triage Kit)</a></p>
             <p>İletişim: ataanilcan06@gmail.com | GitHub: github.com/ataanilcan | LinkedIn: linkedin.com/in/ata-anıl-can-9ab67828b</p>
         </div>
     </noscript>
@@ -137,8 +138,15 @@
                 </button>
             </div>
 
-            <!-- Sağ Kontroller: TR | EN Dil Değiştirici + Görünüm Değiştirme -->
+            <!-- Sağ Kontroller: Triage Kit Canlı Araç + TR | EN Dil Değiştirici + Görünüm Değiştirme -->
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <!-- Canlı Triage Kit Kısayolu -->
+                <a href="https://ataanilcan.github.io/triage-kit/" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyber-green/10 hover:bg-cyber-green/20 text-cyber-green border border-cyber-green/30 font-mono text-xs font-medium transition-all" title="Tarayıcı Tabanlı Adli Bilişim Triyaj Aracı">
+                    <i class="fa-solid fa-shield-virus"></i>
+                    <span id="label-nav-triage">Triage Kit</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+                </a>
+
                 <!-- Dil Değiştirici (TR | EN) -->
                 <div class="flex items-center bg-cyber-surface p-1 rounded-xl border border-cyber-border font-mono text-xs">
                     <button id="btn-lang-tr" onclick="setLanguage('tr')" class="px-2 sm:px-2.5 py-1 rounded-lg font-semibold transition-all bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/30">
@@ -210,7 +218,7 @@
                         autocorrect="off" 
                         autocapitalize="off" 
                         spellcheck="false"
-                        placeholder="komut yazın (ör: help, projeler, whoami)..."
+                        placeholder="komut yazın (ör: help, triage, projeler, whoami)..."
                         class="w-full bg-transparent text-slate-100 placeholder-slate-600 focus:outline-none font-mono"
                     >
                 </div>
@@ -238,6 +246,7 @@
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
             <span id="footer-copyright">© 2026 Ata Anıl Can — Dijital Adli Bilişim & Siber Güvenlik Portföyü</span>
             <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://ataanilcan.github.io/triage-kit/" target="_blank" rel="noopener noreferrer" class="text-cyber-green hover:underline">Triage Kit (Canlı)</a>
                 <a href="mailto:ataanilcan06@gmail.com" class="hover:text-cyber-green transition-colors">ataanilcan06@gmail.com</a>
                 <a href="https://github.com/ataanilcan" target="_blank" rel="noopener noreferrer" class="hover:text-cyber-cyan transition-colors">github.com/ataanilcan</a>
                 <a href="https://www.linkedin.com/in/ata-anıl-can-9ab67828b" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">LinkedIn</a>
@@ -261,6 +270,7 @@
         const btnTerminal = document.getElementById('btn-mode-terminal');
         const btnClassic = document.getElementById('btn-mode-classic');
         const labelModeClassic = document.getElementById('label-mode-classic');
+        const labelNavTriage = document.getElementById('label-nav-triage');
         const btnLangTr = document.getElementById('btn-lang-tr');
         const btnLangEn = document.getElementById('btn-lang-en');
         const terminalOutput = document.getElementById('terminal-output');
@@ -273,6 +283,7 @@
         // Otomatik Tamamlama Komut Listesi (Hem TR hem EN komutları destekler)
         const availableCommands = [
             'help', 'yardim', 'whoami', 'hakkimda', 'about',
+            'triage', 'triage-kit',
             'egitim', 'education', 'projeler', 'projects',
             'sertifikalar', 'certs', 'certifications',
             'yetenekler', 'skills', 'iletisim', 'contact', 'linkedin',
@@ -285,10 +296,11 @@
             tr: {
                 pageTitle: "Ata Anıl Can | DFIR & Siber Güvenlik",
                 classicBtnLabel: "Klasik CV",
-                inputPlaceholder: "komut yazın (ör: help, projeler, whoami)...",
+                navTriageLabel: "Triage Kit",
+                inputPlaceholder: "komut yazın (ör: help, triage, projeler, whoami)...",
                 mobileRunBtn: "Çalıştır",
                 quickLabel: "Komutlar:",
-                quickCmds: ['whoami', 'egitim', 'projeler', 'sertifikalar', 'yetenekler', 'iletisim', 'gui', 'clear'],
+                quickCmds: ['whoami', 'triage', 'projeler', 'egitim', 'sertifikalar', 'yetenekler', 'iletisim', 'gui', 'clear'],
                 footerHint: `
                     <span>İpucu: Otomatik tamamlama için <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">Tab</kbd>, geçmiş için <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">↑</kbd> <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">↓</kbd> kullanabilirsiniz.</span>
                     <button onclick="switchMode('classic')" class="text-cyber-cyan hover:underline">Klasik CV görünümüne geç →</button>
@@ -297,7 +309,7 @@
                 toastCopied: "Panoya kopyalandı",
                 toastCopyFail: "Kopyalama başarısız oldu.",
                 welcomeSub: "[+] Kali Linux Forensics & Security Environment v2026.1",
-                welcomeDesc: `Hoş geldiniz. Kullanılabilir komutları görmek için <span class="text-cyber-green font-semibold">'help'</span> yazabilir veya aşağıdaki hızlı komutları kullanabilirsiniz.`,
+                welcomeDesc: `Hoş geldiniz. Kullanılabilir komutları görmek için <span class="text-cyber-green font-semibold">'help'</span>, canlı Adli Bilişim Triyaj Aracını incelemek için <span class="text-cyber-cyan font-semibold">'triage'</span> yazabilirsiniz.`,
                 profile: {
                     badge: "Adli Bilişim Mühendisliği Öğrencisi | Siber Güvenlik & Ağ Analizi",
                     name: "Ata Anıl Can",
@@ -323,13 +335,28 @@
                 },
                 projects: {
                     sectionTitle: "Öne Çıkan Projeler & Çalışmalar",
+                    liveBtn: "Canlı Demo",
+                    repoBtn: "GitHub Kodu",
+                    liveBadge: "CANLI ARAÇ",
                     items: [
+                        {
+                            title: "Tarayıcı Tabanlı Adli Bilişim & Triyaj Aracı (Forensic Triage Kit)",
+                            tag: "Client-Side DFIR / Zero-Upload",
+                            type: "Canlı Web Uygulaması",
+                            icon: "fa-shield-virus",
+                            accent: "green",
+                            featured: true,
+                            liveUrl: "https://ataanilcan.github.io/triage-kit/",
+                            repoUrl: "https://github.com/ataanilcan/triage-kit",
+                            desc: "Delil bütünlüğünü (chain of custody) korumak için dosyaları sunucuya yüklemeden tamamen tarayıcı belleğinde (RAM) inceleyen yerel ön inceleme aracı. MD5/SHA-1/SHA-256 doğrulama, Magic Bytes uzantı sahteciliği tespiti, Hex/Strings/IOC avcısı, saf JS binary EXIF & GPS konum okuyucu ve saldırı imzalı sunucu log analizi (MD/JSON raporlama) içerir.",
+                            tech: ["Vanilla JS", "Web Crypto API", "Binary DataView", "Magic Bytes", "EXIF & GPS", "Log Forensics"]
+                        },
                         {
                             title: "Adli Ağ Analizi ve Suç Örgütü İstihbarat Sistemi",
                             tag: "DFIR / Graph Analysis",
                             type: "Masaüstü Uygulaması",
                             icon: "fa-diagram-project",
-                            accent: "green",
+                            accent: "cyan",
                             desc: "İletişim kayıtlarını ve karmaşık ağ topolojilerini grafik teorisiyle analiz eden, kritik düğümleri (merkezi aktörleri) tespit edip interaktif olarak görselleştiren çapraz platform masaüstü adli analiz aracı.",
                             tech: ["Python", "NetworkX", "Streamlit", "PyVis", "PyWebView", "Pandas"]
                         },
@@ -398,13 +425,44 @@
                     githubLabel: "GitHub",
                     linkedinLabel: "LinkedIn"
                 },
+                triageInfo: `
+                    <div class="bg-cyber-card/80 border border-cyber-green/40 rounded-xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyber-border pb-2.5">
+                            <div class="flex items-center gap-2 text-cyber-green font-bold">
+                                <i class="fa-solid fa-shield-virus"></i>
+                                <span>Tarayıcı Tabanlı Adli Bilişim & Triyaj Aracı (Forensic Triage Kit v1.0)</span>
+                            </div>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-cyber-green/15 text-cyber-green border border-cyber-green/30">%100 Yerel / Zero-Upload</span>
+                        </div>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                            Delil bütünlüğünü bozmamak için incelenen dosyaları hiçbir sunucuya göndermeden doğrudan tarayıcı RAM'inde analiz eden açık kaynaklı ön inceleme ortamı.
+                        </p>
+                        <ul class="text-xs text-slate-300 space-y-1 pl-3 border-l-2 border-cyber-cyan/60">
+                            <li><span class="text-cyber-cyan font-semibold">1. Bütünlük & Magic Bytes:</span> MD5 / SHA-1 / SHA-256 özeti, VirusTotal sorgusu ve uzantı sahteciliği (extension spoofing) tespiti.</li>
+                            <li><span class="text-cyber-cyan font-semibold">2. Hex & IOC Avcısı:</span> Sayfalamalı Hex dökümü, ASCII Strings çıkarıcı ve IPv4/URL/E-posta/komut avcısı.</li>
+                            <li><span class="text-cyber-cyan font-semibold">3. EXIF & Konum Çözümleyici:</span> Harici kütüphanesiz binary JPEG/PNG okuyucu ve GPS harita entegrasyonu.</li>
+                            <li><span class="text-cyber-cyan font-semibold">4. Log Triyaj Motoru:</span> SQLi, XSS, LFI, Command Injection tespiti ve tek tıkla Markdown/JSON rapor indirme.</li>
+                        </ul>
+                        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                            <a href="https://ataanilcan.github.io/triage-kit/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-cyber-green text-slate-950 font-semibold text-xs hover:bg-emerald-400 transition-colors">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                <span>Canlı Uygulamayı Aç (ataanilcan.github.io/triage-kit)</span>
+                            </a>
+                            <a href="https://github.com/ataanilcan/triage-kit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-cyber-surface hover:bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/30 font-semibold text-xs transition-colors">
+                                <i class="fa-brands fa-github"></i>
+                                <span>GitHub Kaynak Kodu</span>
+                            </a>
+                        </div>
+                    </div>
+                `,
                 terminalHelp: `
                     <div class="space-y-2">
                         <p class="text-cyber-cyan font-semibold">Kullanılabilir Sistem Komutları (tıklayarak çalıştırabilirsiniz):</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:text-sm pl-2 border-l-2 border-cyber-border">
                             <div><button onclick="executeQuickCommand('whoami')" class="text-cyber-green font-semibold w-28 text-left hover:underline">whoami</button> <span class="text-slate-400">Hakkımda ve mühendislik özeti</span></div>
-                            <div><button onclick="executeQuickCommand('egitim')" class="text-cyber-green font-semibold w-28 text-left hover:underline">egitim</button> <span class="text-slate-400">Üniversite ve akademik geçmiş</span></div>
+                            <div><button onclick="executeQuickCommand('triage')" class="text-cyber-cyan font-semibold w-28 text-left hover:underline">triage</button> <span class="text-slate-400">Canlı Adli Bilişim Triyaj Aracı & demo</span></div>
                             <div><button onclick="executeQuickCommand('projeler')" class="text-cyber-green font-semibold w-28 text-left hover:underline">projeler</button> <span class="text-slate-400">Adli bilişim & yazılım projeleri</span></div>
+                            <div><button onclick="executeQuickCommand('egitim')" class="text-cyber-green font-semibold w-28 text-left hover:underline">egitim</button> <span class="text-slate-400">Üniversite ve akademik geçmiş</span></div>
                             <div><button onclick="executeQuickCommand('sertifikalar')" class="text-cyber-green font-semibold w-28 text-left hover:underline">sertifikalar</button> <span class="text-slate-400">Siber güvenlik sertifika ve eğitimleri</span></div>
                             <div><button onclick="executeQuickCommand('yetenekler')" class="text-cyber-green font-semibold w-28 text-left hover:underline">yetenekler</button> <span class="text-slate-400">Teknik araçlar ve uzmanlık matrisi</span></div>
                             <div><button onclick="executeQuickCommand('iletisim')" class="text-cyber-green font-semibold w-28 text-left hover:underline">iletisim</button> <span class="text-slate-400">E-posta, GitHub ve LinkedIn bağlantıları</span></div>
@@ -420,10 +478,11 @@
             en: {
                 pageTitle: "Ata Anıl Can | DFIR & Cybersecurity",
                 classicBtnLabel: "Classic CV",
-                inputPlaceholder: "type a command (e.g., help, projects, whoami)...",
+                navTriageLabel: "Triage Kit",
+                inputPlaceholder: "type a command (e.g., help, triage, projects, whoami)...",
                 mobileRunBtn: "Run",
                 quickLabel: "Commands:",
-                quickCmds: ['whoami', 'education', 'projects', 'certs', 'skills', 'contact', 'gui', 'clear'],
+                quickCmds: ['whoami', 'triage', 'projects', 'education', 'certs', 'skills', 'contact', 'gui', 'clear'],
                 footerHint: `
                     <span>Tip: Use <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">Tab</kbd> for autocomplete, <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">↑</kbd> <kbd class="px-1.5 py-0.5 bg-cyber-surface border border-cyber-border rounded text-slate-300">↓</kbd> for history.</span>
                     <button onclick="switchMode('classic')" class="text-cyber-cyan hover:underline">Switch to Classic CV view →</button>
@@ -432,7 +491,7 @@
                 toastCopied: "Copied to clipboard",
                 toastCopyFail: "Failed to copy.",
                 welcomeSub: "[+] Kali Linux Forensics & Security Environment v2026.1",
-                welcomeDesc: `Welcome. Type <span class="text-cyber-green font-semibold">'help'</span> to view available commands or click any quick-command pill below.`,
+                welcomeDesc: `Welcome. Type <span class="text-cyber-green font-semibold">'help'</span> to view available commands or <span class="text-cyber-cyan font-semibold">'triage'</span> to explore the live Forensic Triage Kit.`,
                 profile: {
                     badge: "Digital Forensics Engineering Student | Cybersecurity & Network Analysis",
                     name: "Ata Anıl Can",
@@ -458,13 +517,28 @@
                 },
                 projects: {
                     sectionTitle: "Featured Projects & Research",
+                    liveBtn: "Live Demo",
+                    repoBtn: "GitHub Repo",
+                    liveBadge: "LIVE TOOL",
                     items: [
+                        {
+                            title: "Browser-Based Digital Forensics & Triage Kit",
+                            tag: "Client-Side DFIR / Zero-Upload",
+                            type: "Live Web Application",
+                            icon: "fa-shield-virus",
+                            accent: "green",
+                            featured: true,
+                            liveUrl: "https://ataanilcan.github.io/triage-kit/",
+                            repoUrl: "https://github.com/ataanilcan/triage-kit",
+                            desc: "Zero-upload, 100% client-side DFIR triage suite built to preserve chain of custody by inspecting raw evidence bytes strictly in browser RAM. Features MD5/SHA-1/SHA-256 verification, Magic Bytes extension spoofing detection, Hex/Strings/IOC extraction, pure-JS binary EXIF & GPS parser, and server log attack signature analysis with MD/JSON export.",
+                            tech: ["Vanilla JS", "Web Crypto API", "Binary DataView", "Magic Bytes", "EXIF & GPS", "Log Forensics"]
+                        },
                         {
                             title: "Forensic Network Analysis & Criminal Intelligence System",
                             tag: "DFIR / Graph Analysis",
                             type: "Desktop Application",
                             icon: "fa-diagram-project",
-                            accent: "green",
+                            accent: "cyan",
                             desc: "Cross-platform desktop intelligence tool built to map communication graphs, identify central actors, and interactively visualize suspicious network topologies using graph theory.",
                             tech: ["Python", "NetworkX", "Streamlit", "PyVis", "PyWebView", "Pandas"]
                         },
@@ -533,13 +607,44 @@
                     githubLabel: "GitHub",
                     linkedinLabel: "LinkedIn"
                 },
+                triageInfo: `
+                    <div class="bg-cyber-card/80 border border-cyber-green/40 rounded-xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyber-border pb-2.5">
+                            <div class="flex items-center gap-2 text-cyber-green font-bold">
+                                <i class="fa-solid fa-shield-virus"></i>
+                                <span>Browser-Based Digital Forensics & Triage Kit (v1.0)</span>
+                            </div>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-cyber-green/15 text-cyber-green border border-cyber-green/30">100% Local / Zero-Upload</span>
+                        </div>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                            Open-source client-side DFIR triage suite built to preserve chain of custody by inspecting raw evidence bytes strictly inside browser RAM without uploading files to any server.
+                        </p>
+                        <ul class="text-xs text-slate-300 space-y-1 pl-3 border-l-2 border-cyber-cyan/60">
+                            <li><span class="text-cyber-cyan font-semibold">1. Integrity & Magic Bytes:</span> MD5 / SHA-1 / SHA-256 hashing, VirusTotal lookup, and extension spoofing detection.</li>
+                            <li><span class="text-cyber-cyan font-semibold">2. Hex & IOC Hunter:</span> Paginated Hex dump, ASCII Strings extractor, and IPv4/URL/Email/command hunter.</li>
+                            <li><span class="text-cyber-cyan font-semibold">3. EXIF & GPS Parser:</span> Pure-JS binary JPEG/PNG metadata reader with map integration.</li>
+                            <li><span class="text-cyber-cyan font-semibold">4. Log Triage Engine:</span> SQLi, XSS, LFI, Command Injection detection with one-click Markdown/JSON report export.</li>
+                        </ul>
+                        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                            <a href="https://ataanilcan.github.io/triage-kit/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-cyber-green text-slate-950 font-semibold text-xs hover:bg-emerald-400 transition-colors">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                <span>Launch Live App (ataanilcan.github.io/triage-kit)</span>
+                            </a>
+                            <a href="https://github.com/ataanilcan/triage-kit" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-cyber-surface hover:bg-cyber-cyan/15 text-cyber-cyan border border-cyber-cyan/30 font-semibold text-xs transition-colors">
+                                <i class="fa-brands fa-github"></i>
+                                <span>GitHub Source Code</span>
+                            </a>
+                        </div>
+                    </div>
+                `,
                 terminalHelp: `
                     <div class="space-y-2">
                         <p class="text-cyber-cyan font-semibold">Available System Commands (click any to execute):</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:text-sm pl-2 border-l-2 border-cyber-border">
                             <div><button onclick="executeQuickCommand('whoami')" class="text-cyber-green font-semibold w-28 text-left hover:underline">whoami</button> <span class="text-slate-400">About me & engineering summary</span></div>
-                            <div><button onclick="executeQuickCommand('education')" class="text-cyber-green font-semibold w-28 text-left hover:underline">education</button> <span class="text-slate-400">University & academic background</span></div>
+                            <div><button onclick="executeQuickCommand('triage')" class="text-cyber-cyan font-semibold w-28 text-left hover:underline">triage</button> <span class="text-slate-400">Live Forensic Triage Kit & demo link</span></div>
                             <div><button onclick="executeQuickCommand('projects')" class="text-cyber-green font-semibold w-28 text-left hover:underline">projects</button> <span class="text-slate-400">Digital forensics & software projects</span></div>
+                            <div><button onclick="executeQuickCommand('education')" class="text-cyber-green font-semibold w-28 text-left hover:underline">education</button> <span class="text-slate-400">University & academic background</span></div>
                             <div><button onclick="executeQuickCommand('certs')" class="text-cyber-green font-semibold w-28 text-left hover:underline">certs</button> <span class="text-slate-400">Cybersecurity certifications & training</span></div>
                             <div><button onclick="executeQuickCommand('skills')" class="text-cyber-green font-semibold w-28 text-left hover:underline">skills</button> <span class="text-slate-400">Technical tools & expertise matrix</span></div>
                             <div><button onclick="executeQuickCommand('contact')" class="text-cyber-green font-semibold w-28 text-left hover:underline">contact</button> <span class="text-slate-400">Email, GitHub & LinkedIn links</span></div>
@@ -613,6 +718,7 @@
             const t = contentData[currentLang];
             document.title = t.pageTitle;
             labelModeClassic.textContent = t.classicBtnLabel;
+            if (labelNavTriage) labelNavTriage.textContent = t.navTriageLabel;
             terminalInput.placeholder = t.inputPlaceholder;
             btnMobileRun.textContent = t.mobileRunBtn;
             footerCopyright.textContent = t.footerCopy;
@@ -629,7 +735,7 @@
                 if (cmd === 'clear') {
                     return `<button onclick="executeQuickCommand('${cmd}')" class="shrink-0 px-2.5 py-1 rounded-md bg-rose-950/40 hover:bg-rose-900/50 text-rose-300 border border-rose-800/40 font-mono text-xs transition-all">${cmd}</button>`;
                 }
-                if (cmd === 'gui') {
+                if (cmd === 'gui' || cmd === 'triage') {
                     return `<button onclick="executeQuickCommand('${cmd}')" class="shrink-0 px-2.5 py-1 rounded-md bg-cyber-cyan/10 hover:bg-cyber-cyan/20 text-cyber-cyan border border-cyber-cyan/30 font-mono text-xs transition-all">${cmd}</button>`;
                 }
                 return `<button onclick="executeQuickCommand('${cmd}')" class="shrink-0 px-2.5 py-1 rounded-md bg-cyber-card hover:bg-cyber-green/20 text-slate-300 hover:text-cyber-green border border-cyber-border hover:border-cyber-green/40 font-mono text-xs transition-all">${cmd}</button>`;
@@ -694,31 +800,64 @@
             const t = contentData[currentLang];
 
             const projectsHTML = t.projects.items.map(proj => {
-                const hoverBorder = proj.accent === 'cyan' ? 'hover:border-cyber-cyan/50' : 'hover:border-cyber-green/50';
+                const isInteractive = Boolean(proj.liveUrl);
+                const borderStyle = proj.featured
+                    ? 'border-cyber-green/45 hover:border-cyber-green cursor-pointer ring-1 ring-cyber-green/10'
+                    : (proj.accent === 'cyan' ? 'border-cyber-border hover:border-cyber-cyan/50' : 'border-cyber-border hover:border-cyber-green/50');
                 const iconBg = proj.accent === 'cyan' ? 'bg-cyber-cyan/10 text-cyber-cyan' : 'bg-cyber-green/10 text-cyber-green';
                 const titleHover = proj.accent === 'cyan' ? 'group-hover:text-cyber-cyan' : 'group-hover:text-cyber-green';
                 const badges = proj.tech.map((item, idx) => 
                     `<span class="px-2 py-1 rounded bg-cyber-card ${idx === 0 ? 'text-cyber-cyan' : 'text-slate-300'}">${item}</span>`
                 ).join('');
 
+                const cardClickAttr = isInteractive
+                    ? `onclick="window.open('${proj.liveUrl}', '_blank', 'noopener,noreferrer')"`
+                    : '';
+
+                const liveStatusBadge = proj.featured
+                    ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyber-green/15 border border-cyber-green/30 text-cyber-green font-mono text-[11px] font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-cyber-green animate-pulse"></span>
+                        ${t.projects.liveBadge}
+                       </span>`
+                    : `<span class="font-mono text-xs text-slate-400">${proj.type}</span>`;
+
+                const actionLinksHTML = (proj.liveUrl || proj.repoUrl)
+                    ? `<div class="pt-4 mt-4 border-t border-cyber-border/70 flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                        ${proj.liveUrl ? `
+                            <a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cyber-green text-slate-950 font-semibold hover:bg-emerald-400 transition-colors">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                <span>${t.projects.liveBtn}</span>
+                            </a>` : ''}
+                        ${proj.repoUrl ? `
+                            <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cyber-card hover:bg-cyber-cyan/15 text-slate-200 hover:text-cyber-cyan border border-cyber-border hover:border-cyber-cyan/40 transition-colors">
+                                <i class="fa-brands fa-github"></i>
+                                <span>${t.projects.repoBtn}</span>
+                            </a>` : ''}
+                       </div>`
+                    : '';
+
                 return `
-                    <article class="bg-cyber-surface/95 border border-cyber-border ${hoverBorder} rounded-2xl p-6 flex flex-col justify-between transition-all group shadow-lg">
+                    <article ${cardClickAttr} class="bg-cyber-surface/95 border ${borderStyle} rounded-2xl p-6 flex flex-col justify-between transition-all group shadow-lg">
                         <div class="space-y-3">
-                            <div class="flex items-center justify-between">
+                            <div class="flex items-center justify-between gap-2">
                                 <span class="p-2.5 rounded-xl ${iconBg}">
                                     <i class="fa-solid ${proj.icon} text-lg"></i>
                                 </span>
-                                <span class="font-mono text-xs text-slate-400">${proj.type}</span>
+                                ${liveStatusBadge}
                             </div>
-                            <h3 class="text-lg font-semibold text-white ${titleHover} transition-colors">
-                                ${proj.title}
+                            <h3 class="text-lg font-semibold text-white ${titleHover} transition-colors flex items-start justify-between gap-2">
+                                <span>${proj.title}</span>
+                                ${isInteractive ? '<i class="fa-solid fa-arrow-up-right-from-square text-xs text-cyber-green mt-1.5 shrink-0 opacity-80 group-hover:opacity-100"></i>' : ''}
                             </h3>
                             <p class="text-slate-400 text-sm leading-relaxed">
                                 ${proj.desc}
                             </p>
                         </div>
-                        <div class="pt-5 mt-5 border-t border-cyber-border/70 flex flex-wrap gap-1.5 font-mono text-[11px]">
-                            ${badges}
+                        <div>
+                            <div class="pt-5 mt-5 border-t border-cyber-border/70 flex flex-wrap gap-1.5 font-mono text-[11px]">
+                                ${badges}
+                            </div>
+                            ${actionLinksHTML}
                         </div>
                     </article>
                 `;
@@ -816,7 +955,7 @@
                         <i class="fa-solid fa-code-branch text-cyber-cyan text-lg"></i>
                         <h2 class="text-xl sm:text-2xl font-bold text-white">${t.projects.sectionTitle}</h2>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         ${projectsHTML}
                     </div>
                 </section>
@@ -909,6 +1048,10 @@
                 case 'yardım':
                     return t.terminalHelp;
 
+                case 'triage':
+                case 'triage-kit':
+                    return t.triageInfo;
+
                 case 'whoami':
                 case 'hakkimda':
                 case 'hakkımda':
@@ -945,13 +1088,19 @@
                     return `
                         <div class="space-y-3">
                             ${t.projects.items.map((p, i) => `
-                                <div class="bg-cyber-card/50 border border-cyber-border rounded-lg p-3.5 space-y-1.5">
+                                <div class="bg-cyber-card/50 border ${p.featured ? 'border-cyber-green/40' : 'border-cyber-border'} rounded-lg p-3.5 space-y-2">
                                     <div class="flex flex-wrap items-center justify-between gap-2">
                                         <span class="text-cyber-green font-semibold">${i + 1}) ${p.title}</span>
                                         <span class="text-[11px] px-2 py-0.5 rounded bg-cyber-green/10 text-cyber-green">${p.tag}</span>
                                     </div>
                                     <p class="text-slate-300 text-xs sm:text-sm">${p.desc}</p>
                                     <p class="text-xs text-cyber-cyan">Stack: ${p.tech.join(', ')}</p>
+                                    ${(p.liveUrl || p.repoUrl) ? `
+                                        <div class="flex flex-wrap items-center gap-2 pt-1">
+                                            ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-cyber-green text-slate-950 font-semibold text-xs hover:bg-emerald-400 transition-colors"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${t.projects.liveBtn}</a>` : ''}
+                                            ${p.repoUrl ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-cyber-surface text-cyber-cyan border border-cyber-cyan/30 font-semibold text-xs hover:bg-cyber-cyan/15 transition-colors"><i class="fa-brands fa-github"></i> ${t.projects.repoBtn}</a>` : ''}
+                                        </div>
+                                    ` : ''}
                                 </div>
                             `).join('')}
                         </div>
@@ -1015,12 +1164,13 @@
                 case 'ls':
                     if (arg === '-la' || arg === '-l' || arg === '-al') {
                         return `
-                            <pre class="text-xs text-slate-300 overflow-x-auto leading-relaxed">total 48
+                            <pre class="text-xs text-slate-300 overflow-x-auto leading-relaxed">total 56
 drwxr-xr-x 1 ata forensics 4096 Dec 16 2026 <span class="text-cyber-cyan">.</span>
 drwxr-xr-x 1 ata forensics 4096 Dec 16 2026 <span class="text-cyber-cyan">..</span>
 -rw-r--r-- 1 ata forensics 1024 Dec 16 2026 <button onclick="executeQuickCommand('cat whoami.txt')" class="text-slate-200 hover:text-cyber-green hover:underline">whoami.txt</button>
+-rwxr-xr-x 1 ata forensics 8192 Dec 16 2026 <button onclick="executeQuickCommand('triage')" class="text-cyber-green font-semibold hover:underline">triage-kit.app</button>
 -rw-r--r-- 1 ata forensics 2048 Dec 16 2026 <button onclick="executeQuickCommand('cat egitim.log')" class="text-slate-200 hover:text-cyber-green hover:underline">${currentLang === 'tr' ? 'egitim.log' : 'education.log'}</button>
-drwxr-xr-x 3 ata forensics 4096 Dec 16 2026 <button onclick="executeQuickCommand('projeler')" class="text-cyber-green font-semibold hover:underline">${currentLang === 'tr' ? 'projeler/' : 'projects/'}</button>
+drwxr-xr-x 4 ata forensics 4096 Dec 16 2026 <button onclick="executeQuickCommand('projeler')" class="text-cyber-green font-semibold hover:underline">${currentLang === 'tr' ? 'projeler/' : 'projects/'}</button>
 -rw-r--r-- 1 ata forensics 1536 Dec 16 2026 <button onclick="executeQuickCommand('cat sertifikalar.pem')" class="text-slate-200 hover:text-cyber-green hover:underline">${currentLang === 'tr' ? 'sertifikalar.pem' : 'certs.pem'}</button>
 -rw-r--r-- 1 ata forensics 3072 Dec 16 2026 <button onclick="executeQuickCommand('cat yetenekler.json')" class="text-slate-200 hover:text-cyber-green hover:underline">${currentLang === 'tr' ? 'yetenekler.json' : 'skills.json'}</button>
 -rwxr-xr-x 1 ata forensics  512 Dec 16 2026 <button onclick="executeQuickCommand('cat iletisim.sh')" class="text-cyber-cyan hover:underline">${currentLang === 'tr' ? 'iletisim.sh' : 'contact.sh'}</button></pre>
@@ -1029,6 +1179,7 @@ drwxr-xr-x 3 ata forensics 4096 Dec 16 2026 <button onclick="executeQuickCommand
                     return `
                         <div class="flex flex-wrap gap-4 text-cyber-cyan">
                             <button onclick="executeQuickCommand('cat whoami.txt')" class="hover:underline">whoami.txt</button>
+                            <button onclick="executeQuickCommand('triage')" class="text-cyber-green font-semibold hover:underline">triage-kit.app</button>
                             <button onclick="executeQuickCommand('cat egitim.log')" class="hover:underline">${currentLang === 'tr' ? 'egitim.log' : 'education.log'}</button>
                             <button onclick="executeQuickCommand('projeler')" class="text-cyber-green font-semibold hover:underline">${currentLang === 'tr' ? 'projeler/' : 'projects/'}</button>
                             <button onclick="executeQuickCommand('cat sertifikalar.pem')" class="hover:underline">${currentLang === 'tr' ? 'sertifikalar.pem' : 'certs.pem'}</button>
@@ -1042,6 +1193,7 @@ drwxr-xr-x 3 ata forensics 4096 Dec 16 2026 <button onclick="executeQuickCommand
                         return `<p class="text-slate-400">${currentLang === 'tr' ? 'Kullanım: cat &lt;dosya_adi&gt; (ör: cat whoami.txt)' : 'Usage: cat &lt;filename&gt; (e.g., cat whoami.txt)'}</p>`;
                     }
                     if (arg === 'whoami.txt' || arg === 'about.txt') return getCommandResponse('whoami');
+                    if (arg === 'triage-kit.app' || arg === 'triage.txt') return getCommandResponse('triage');
                     if (arg === 'egitim.log' || arg === 'education.log') return getCommandResponse('egitim');
                     if (arg === 'sertifikalar.pem' || arg === 'certs.pem') return getCommandResponse('sertifikalar');
                     if (arg === 'yetenekler.json' || arg === 'skills.json') return getCommandResponse('yetenekler');
